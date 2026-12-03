@@ -164,7 +164,7 @@
     <span class="tb-title">Mi Perfil</span>
     <div class="tb-right">
       <a href="settings.html" class="tb-btn"><i class="fas fa-sliders-h"></i> Configuración</a>
-      <button class="tb-btn tb-btn-danger" onclick="handleLogout()"><i class="fas fa-sign-out-alt"></i> Salir</button>
+      <button class="tb-btn tb-btn-danger" data-click="handleLogout"><i class="fas fa-sign-out-alt"></i> Salir</button>
     </div>
   </header>
 
@@ -177,15 +177,15 @@
           <div class="hero-avatar">
             <i id="profileAvatarIcon" class="fas fa-user-graduate"></i>
           </div>
-          <div class="avatar-edit" onclick="editAvatar()"><i class="fas fa-camera"></i></div>
+          <div class="avatar-edit" data-click="editAvatar"><i class="fas fa-camera"></i></div>
         </div>
         <div class="hero-info">
           <div class="hero-name" id="profileName">Estudiante</div>
           <div class="hero-email" id="profileEmail">estudiante@gmail.com</div>
           <div class="hero-badge"><i class="fas fa-user-graduate"></i> <span id="profileRole">Estudiante</span></div>
           <div class="hero-actions">
-            <button class="hero-btn hero-btn-primary" onclick="editProfile()"><i class="fas fa-edit me-1"></i> Editar Perfil</button>
-            <button class="hero-btn hero-btn-ghost" onclick="viewSettings()"><i class="fas fa-cog me-1"></i> Configuración</button>
+            <button class="hero-btn hero-btn-primary" data-click="editProfile"><i class="fas fa-edit me-1"></i> Editar Perfil</button>
+            <button class="hero-btn hero-btn-ghost" data-click="viewSettings"><i class="fas fa-cog me-1"></i> Configuración</button>
           </div>
         </div>
       </div>
@@ -313,7 +313,7 @@
             <span class="qa-text">Explorar Cursos</span>
             <i class="fas fa-chevron-right qa-arrow"></i>
           </a>
-          <a class="qa-item" href="#" onclick="downloadCertificate()">
+          <a class="qa-item" href="#" data-click="downloadCertificate">
             <div class="qa-ico" style="background:rgba(14,165,233,.15);color:var(--sky)"><i class="fas fa-download"></i></div>
             <span class="qa-text">Descargar Certificados</span>
             <i class="fas fa-chevron-right qa-arrow"></i>
@@ -377,5 +377,6 @@
   </script>
   <!-- Hidden elements for JS compatibility -->
   <span id="currentYear" style="display:none"></span>
+  <script src="../js/click-actions.js" data-actions="downloadCertificate editAvatar editProfile handleLogout viewSettings"></script>
 </body>
 </html>

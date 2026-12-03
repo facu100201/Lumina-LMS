@@ -70,7 +70,7 @@ function displayUserInfo() {
                     <span>${user.name || user.email}</span>
                 </div>
                 <div class="dropdown-divider"></div>
-                <button class="dropdown-item logout-btn" onclick="handleLogout()">
+                <button class="dropdown-item logout-btn" data-click="handleLogout">
                     <i class="fas fa-sign-out-alt"></i>
                     <span>Cerrar sesión</span>
                 </button>

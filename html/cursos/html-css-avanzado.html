@@ -387,7 +387,7 @@
                 <button class="sidebar-toggle" id="sidebarToggle">
                     <i class="fas fa-bars"></i>
                 </button>
-                <button class="back-btn" onclick="window.history.back()">
+                <button class="back-btn" data-click="history.back">
                     <i class="fas fa-arrow-left"></i>
                 </button>
                 <div>
@@ -397,16 +397,16 @@
             </div>
             
             <div class="header-actions">
-                <button class="action-btn" onclick="toggleNotes()">
+                <button class="action-btn" data-click="toggleNotes">
                     <i class="fas fa-sticky-note me-1"></i>Notas
                 </button>
                 <a href="../../courses.html" class="action-btn mis-cursos-btn">
                     <i class="fas fa-graduation-cap me-1"></i>Mis Cursos
                 </a>
-                <button class="action-btn" onclick="toggleBookmark()">
+                <button class="action-btn" data-click="toggleBookmark">
                     <i class="fas fa-bookmark me-1"></i>Marcar
                 </button>
-                <button class="action-btn" onclick="showHelp()">
+                <button class="action-btn" data-click="showHelp">
                     <i class="fas fa-question-circle me-1"></i>Ayuda
                 </button>
             </div>
@@ -456,7 +456,7 @@
                 <button class="nav-btn" id="prevBtn" disabled>
                     <i class="fas fa-chevron-left me-1"></i>Anterior
                 </button>
-                <button class="nav-btn" id="nextBtn" onclick="nextLesson()">
+                <button class="nav-btn" id="nextBtn" data-click="nextLesson">
                     Siguiente<i class="fas fa-chevron-right ms-1"></i>
                 </button>
             </div>
@@ -770,5 +770,6 @@
             document.getElementById('courseSidebar').classList.toggle('open');
         });
     </script>
+  <script src="../../js/click-actions.js" data-actions="history.back nextLesson showHelp toggleBookmark toggleNotes"></script>
 </body>
 </html>

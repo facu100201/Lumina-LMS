@@ -466,7 +466,7 @@
       <a href="monitoreo.html" class="tb-btn">
         <i class="fas fa-heartbeat"></i> Monitoreo
       </a>
-      <button class="tb-btn tb-btn-danger" onclick="handleLogout()">
+      <button class="tb-btn tb-btn-danger" data-click="handleLogout">
         <i class="fas fa-sign-out-alt"></i> Salir
       </button>
     </div>
@@ -730,5 +730,6 @@
       window.location.href = '/html/login.html';
     }
   </script>
+  <script src="../js/click-actions.js" data-actions="handleLogout"></script>
 </body>
 </html>

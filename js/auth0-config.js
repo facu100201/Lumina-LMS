@@ -13,13 +13,6 @@ const AUTH0_CONFIG = {
     scope: 'openid profile email'
 };
 
-// Credenciales de prueba para demo local (mismo password que routes/auth.js)
-const TEST_CREDENTIALS = {
-    'admin@gmail.com':      'Temporal#123',
-    'profesor@gmail.com':   'Temporal#123',
-    'estudiante@gmail.com': 'Temporal#123'
-};
-
 let auth0 = null;
 
 // ==================== //
@@ -50,11 +43,8 @@ async function loginWithBackend(email, password) {
 async function loginWithPasswordLocal(username, password) {
     console.log('Login local con:', username);
 
-    if (!TEST_CREDENTIALS[username] || TEST_CREDENTIALS[username] !== password) {
-        throw new Error('Credenciales inválidas');
-    }
-
-    // Establecer sesión en el servidor Express
+    // El servidor valida credenciales y estado (cualquier usuario activo de la BD)
+    // y crea la sesión Express.
     const data = await loginWithBackend(username, password);
 
     const user = data.user;

@@ -144,7 +144,7 @@
                 <i class="fas fa-exclamation-triangle"></i>
                 <span id="errorText"></span>
                 <br>
-                <button class="retry-button" onclick="retryAuth()">
+                <button class="retry-button" data-click="retryAuth">
                     <i class="fas fa-redo"></i> Reintentar
                 </button>
             </div>
@@ -241,5 +241,6 @@
         // Initialize when page loads
         document.addEventListener('DOMContentLoaded', initAuth0);
     </script>
+  <script src="../js/click-actions.js" data-actions="retryAuth"></script>
 </body>
 </html> 

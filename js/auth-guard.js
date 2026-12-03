@@ -38,9 +38,13 @@ const PAGE_PERMISSIONS = {
 // FUNCIONES DE AUTENTICACIÓN
 // ==================== //
 
-// Obtener rol del usuario basado en email
+// Rol del usuario: el que devolvió el servidor al hacer login (user.role).
+// ROLE_CONFIG solo cubre datos guardados por versiones antiguas sin rol.
+// (Solo afecta a la UI; el servidor aplica los permisos reales.)
+const VALID_ROLES = ['admin', 'teacher', 'student'];
 function getUserRole(user) {
-    if (!user || !user.email) return 'student';
+    if (!user) return 'student';
+    if (VALID_ROLES.includes(user.role)) return user.role;
     return ROLE_CONFIG[user.email] || 'student';
 }
 

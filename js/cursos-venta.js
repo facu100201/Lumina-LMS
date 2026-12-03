@@ -173,14 +173,14 @@ document.addEventListener('DOMContentLoaded', function () {
                         <div class="flex-grow-1 mx-3">
                             <div class="cart-item-title">${item.title}</div>
                             <div class="d-flex align-items-center gap-2">
-                                <button class="btn btn-sm btn-outline-secondary quantity-btn" data-id="${item.id}" data-action="decrease" onclick="cart.updateQuantity(${item.id}, ${item.quantity - 1})">-</button>
+                                <button class="btn btn-sm btn-outline-secondary quantity-btn" data-id="${item.id}" data-action="decrease">-</button>
                                 <span class="quantity-display">${item.quantity}</span>
-                                <button class="btn btn-sm btn-outline-secondary quantity-btn" data-id="${item.id}" data-action="increase" onclick="cart.updateQuantity(${item.id}, ${item.quantity + 1})">+</button>
+                                <button class="btn btn-sm btn-outline-secondary quantity-btn" data-id="${item.id}" data-action="increase">+</button>
                                 <small class="text-muted">$${item.price.toFixed(2)}</small>
                             </div>
                         </div>
                         <span class="cart-item-price fw-bold">$${(item.price * item.quantity).toFixed(2)}</span>
-                        <button class="btn btn-sm btn-outline-danger remove-item ms-2" data-id="${item.id}" aria-label="Eliminar" onclick="cart.removeItem(${item.id})">
+                        <button class="btn btn-sm btn-outline-danger remove-item ms-2" data-id="${item.id}" aria-label="Eliminar">
                             <i class="fas fa-trash"></i>
                         </button>
                     `;

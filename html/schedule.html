@@ -127,7 +127,7 @@
     <div class="tb-right">
       <a href="cursos-venta.html" class="tb-btn"><i class="fas fa-store"></i> Tienda</a>
       <a href="profile.html" class="tb-btn"><i class="fas fa-user"></i> Perfil</a>
-      <button class="tb-btn tb-btn-danger" onclick="handleLogout()"><i class="fas fa-sign-out-alt"></i> Salir</button>
+      <button class="tb-btn tb-btn-danger" data-click="handleLogout"><i class="fas fa-sign-out-alt"></i> Salir</button>
     </div>
   </header>
 
@@ -309,5 +309,6 @@
       window.location.href = '/html/login.html';
     }
   </script>
+  <script src="../js/click-actions.js" data-actions="handleLogout"></script>
 </body>
 </html>

@@ -216,3 +216,11 @@ playwright-report/
 db/lumina.db
 db/lumina.db-shm
 db/lumina.db-wal
+db/lumina.test.db
+db/lumina.test.db-shm
+db/lumina.test.db-wal
+
+# Extra
+.venv/
+venv/
+__pycache__/

@@ -432,10 +432,10 @@
       <a href="admin.html" class="tb-btn">
         <i class="fas fa-th-large"></i> Dashboard
       </a>
-      <button class="tb-btn tb-btn-emerald" onclick="exportAll()">
+      <button class="tb-btn tb-btn-emerald" data-click="exportAll">
         <i class="fas fa-download"></i> Exportar Todo
       </button>
-      <button class="tb-btn tb-btn-danger" onclick="handleLogout()">
+      <button class="tb-btn tb-btn-danger" data-click="handleLogout">
         <i class="fas fa-sign-out-alt"></i> Salir
       </button>
     </div>
@@ -480,10 +480,10 @@
     <!-- Period selector -->
     <div class="period-bar">
       <span class="period-label">Período:</span>
-      <button class="period-btn" onclick="setPeriod(this,'7d')">7 días</button>
-      <button class="period-btn active" onclick="setPeriod(this,'30d')">30 días</button>
-      <button class="period-btn" onclick="setPeriod(this,'90d')">3 meses</button>
-      <button class="period-btn" onclick="setPeriod(this,'1y')">1 año</button>
+      <button class="period-btn" data-click="setPeriod" data-args='["7d"]' data-pass-el>7 días</button>
+      <button class="period-btn active" data-click="setPeriod" data-args='["30d"]' data-pass-el>30 días</button>
+      <button class="period-btn" data-click="setPeriod" data-args='["90d"]' data-pass-el>3 meses</button>
+      <button class="period-btn" data-click="setPeriod" data-args='["1y"]' data-pass-el>1 año</button>
     </div>
 
     <!-- Charts -->
@@ -518,7 +518,7 @@
         <div class="rc-desc">Avance por alumno y curso. Incluye tiempo dedicado, actividades completadas y calificaciones parciales.</div>
         <div class="rc-footer">
           <span class="rc-meta">Actualizado hoy</span>
-          <button class="export-btn" onclick="exportReport('progreso')"><i class="fas fa-file-csv"></i> Exportar CSV</button>
+          <button class="export-btn" data-click="exportReport" data-args='["progreso"]'><i class="fas fa-file-csv"></i> Exportar CSV</button>
         </div>
       </div>
 
@@ -528,7 +528,7 @@
         <div class="rc-desc">Registro de accesos, sesiones en vivo y participación en foros por estudiante y docente.</div>
         <div class="rc-footer">
           <span class="rc-meta">Actualizado hoy</span>
-          <button class="export-btn" onclick="exportReport('asistencia')"><i class="fas fa-file-csv"></i> Exportar CSV</button>
+          <button class="export-btn" data-click="exportReport" data-args='["asistencia"]'><i class="fas fa-file-csv"></i> Exportar CSV</button>
         </div>
       </div>
 
@@ -538,7 +538,7 @@
         <div class="rc-desc">Historial de evaluaciones, exámenes y tareas con promedio ponderado por módulo y curso.</div>
         <div class="rc-footer">
           <span class="rc-meta">Actualizado ayer</span>
-          <button class="export-btn" onclick="exportReport('calificaciones')"><i class="fas fa-file-csv"></i> Exportar CSV</button>
+          <button class="export-btn" data-click="exportReport" data-args='["calificaciones"]'><i class="fas fa-file-csv"></i> Exportar CSV</button>
         </div>
       </div>
 
@@ -548,7 +548,7 @@
         <div class="rc-desc">Estado de cada curso: inscripciones, tasa de completación, calificación promedio y actividad reciente.</div>
         <div class="rc-footer">
           <span class="rc-meta">Actualizado hoy</span>
-          <button class="export-btn" onclick="exportReport('cursos')"><i class="fas fa-file-csv"></i> Exportar CSV</button>
+          <button class="export-btn" data-click="exportReport" data-args='["cursos"]'><i class="fas fa-file-csv"></i> Exportar CSV</button>
         </div>
       </div>
 
@@ -558,7 +558,7 @@
         <div class="rc-desc">Identificación de alumnos en riesgo de abandono basado en inactividad y calificaciones bajas.</div>
         <div class="rc-footer">
           <span class="rc-meta">Actualizado hoy</span>
-          <button class="export-btn" onclick="exportReport('abandono')"><i class="fas fa-file-csv"></i> Exportar CSV</button>
+          <button class="export-btn" data-click="exportReport" data-args='["abandono"]'><i class="fas fa-file-csv"></i> Exportar CSV</button>
         </div>
       </div>
 
@@ -568,7 +568,7 @@
         <div class="rc-desc">Ingresos por inscripciones, pagos pendientes y proyección de facturación mensual y anual.</div>
         <div class="rc-footer">
           <span class="rc-meta">Actualizado hace 2 días</span>
-          <button class="export-btn" onclick="exportReport('financiero')"><i class="fas fa-file-csv"></i> Exportar CSV</button>
+          <button class="export-btn" data-click="exportReport" data-args='["financiero"]'><i class="fas fa-file-csv"></i> Exportar CSV</button>
         </div>
       </div>
 
@@ -806,5 +806,6 @@
       areaChart   = makeAreaChart();
     });
   </script>
+  <script src="../js/click-actions.js" data-actions="exportAll exportReport handleLogout setPeriod"></script>
 </body>
 </html>

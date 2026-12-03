@@ -136,7 +136,7 @@
                             <li><a class="dropdown-item" href="./html/settings.html"><i class="fas fa-cog me-2"></i> Configuración</a></li>
                             <li><a class="dropdown-item" href="./html/courses.html"><i class="fas fa-book me-2"></i> Mis Cursos</a></li>
                             <li><hr class="dropdown-divider"></li>
-                            <li><a class="dropdown-item text-danger" href="#" onclick="handleLogout()"><i class="fas fa-sign-out-alt me-2"></i> Cerrar sesión</a></li>
+                            <li><a class="dropdown-item text-danger" href="#" data-click="handleLogout"><i class="fas fa-sign-out-alt me-2"></i> Cerrar sesión</a></li>
                         </ul>
                     </li>
                     
@@ -765,7 +765,7 @@
                     <li><hr class="dropdown-divider"></li>
                     ${roleMenuItems}
                     <li><hr class="dropdown-divider"></li>
-                    <li><a class="dropdown-item text-danger" href="#" onclick="handleLogout()">
+                    <li><a class="dropdown-item text-danger" href="#" data-click="handleLogout">
                         <i class="fas fa-sign-out-alt me-2"></i> Cerrar sesión</a></li>
                 `;
 
@@ -802,6 +802,7 @@
     
     <!-- Chatbot Script -->
     <script src="js/chatbot.js"></script>
+  <script src="js/click-actions.js" data-actions="handleLogout"></script>
 </body>
 
 </html>

@@ -35,6 +35,15 @@ document.addEventListener('DOMContentLoaded', function() {
             // Check if user is already authenticated
             const isAuthenticated = await Auth0Service.isAuthenticated();
             if (isAuthenticated) {
+                // Local state can outlive the server session (server restart,
+                // expiry, account deactivated). The dashboard requires the server
+                // session, so redirecting without one bounces straight back here
+                // in an endless loop — confirm with the server first.
+                if (!(await hasServerSession())) {
+                    localStorage.removeItem('user');
+                    localStorage.removeItem('authToken');
+                    return;
+                }
                 const user = await Auth0Service.getUser();
                 console.log('Usuario autenticado:', user);
                 Auth0Service.redirectToDashboard();
@@ -43,6 +52,15 @@ document.addEventListener('DOMContentLoaded', function() {
         } catch (error) {
             console.error('Error inicializando Auth0:', error);
             showError('Error al inicializar la autenticación');
+        }
+    }
+
+    async function hasServerSession() {
+        try {
+            const res = await fetch('/auth/check', { credentials: 'include' });
+            return (await res.json()).authenticated === true;
+        } catch (_) {
+            return false;
         }
     }
 

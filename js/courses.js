@@ -4,355 +4,134 @@
 let selectedCourse = null;
 
 // ==================== //
-// DATOS DE CURSOS MEJORADOS
+// DATOS DE CURSOS (API)
 // ==================== //
-const courses = [
-    {
-        id: 1,
-        title: 'JavaScript desde Cero',
-        description: 'Aprende los fundamentos de JavaScript desde lo básico hasta conceptos avanzados. Domina el lenguaje más popular del mundo web.',
-        contents: [
-            'Variables y Tipos de Datos',
-            'Funciones y Scope',
-            'Manipulación del DOM',
-            'Eventos y Listeners',
-            'Async/Await y Promises',
-            'ES6+ Features',
-            'Módulos y Bundlers'
-        ],
-        tasks: [
-            'Quiz: Fundamentos JS',
-            'Proyecto: Calculadora Interactiva',
-            'Ejercicios: DOM Manipulation',
-            'Proyecto Final: Todo App'
-        ],
-        progress: 25,
-        duration: '8 horas',
-        difficulty: 'Principiante',
-        instructor: 'Ana García',
-        rating: 4.8,
-        students: 1250,
-        category: 'programming',
-        tags: ['javascript', 'web', 'frontend'],
-        lastAccessed: '2024-01-15',
-        estimatedTime: '2h restantes',
-        thumbnail: 'https://images.unsplash.com/photo-1627398242454-45a1465c2479?w=400&h=250&fit=crop',
-        certificate: true
-    },
-    {
-        id: 2,
-        title: 'HTML y CSS Avanzado',
-        description: 'Domina las técnicas avanzadas de maquetación y diseño web moderno. Crea interfaces hermosas y responsivas.',
-        contents: [
-            'Flexbox Avanzado',
-            'CSS Grid Layout',
-            'Media Queries Responsive',
-            'Animaciones CSS',
-            'Metodologías CSS',
-            'Sass/SCSS',
-            'CSS-in-JS'
-        ],
-        tasks: [
-            'Proyecto: Landing Page Responsive',
-            'Quiz: Flexbox y Grid',
-            'Ejercicio: Animaciones',
-            'Proyecto Final: Portfolio'
-        ],
-        progress: 60,
-        duration: '12 horas',
-        difficulty: 'Intermedio',
-        instructor: 'Carlos Ruiz',
-        rating: 4.9,
-        students: 980,
-        category: 'design',
-        tags: ['html', 'css', 'frontend', 'design'],
-        lastAccessed: '2024-01-10',
-        estimatedTime: '4h restantes',
-        thumbnail: 'https://images.unsplash.com/photo-1547658719-da2b51169166?w=400&h=250&fit=crop',
-        certificate: true
-    },
-    {
-        id: 3,
-        title: 'React para Principiantes',
-        description: 'Construye aplicaciones web interactivas con la biblioteca más popular. Aprende React desde cero hasta proyectos reales.',
-        contents: [
-            'Introducción a JSX',
-            'Componentes Funcionales',
-            'Hooks (useState, useEffect)',
-            'Props y State',
-            'Context API',
-            'React Router',
-            'Testing con Jest'
-        ],
-        tasks: [
-            'Proyecto: Todo App',
-            'Quiz: Hooks de React',
-            'Ejercicio: Componentes Reutilizables',
-            'Proyecto Final: E-commerce'
-        ],
-        progress: 45,
-        duration: '15 horas',
-        difficulty: 'Intermedio',
-        instructor: 'María López',
-        rating: 4.7,
-        students: 2100,
-        category: 'programming',
-        tags: ['react', 'javascript', 'frontend'],
-        lastAccessed: '2024-01-12',
-        estimatedTime: '8h restantes',
-        thumbnail: 'https://images.unsplash.com/photo-1633356122544-f134324a6cee?w=400&h=250&fit=crop',
-        certificate: true
-    },
-    {
-        id: 4,
-        title: 'Node.js Backend Development',
-        description: 'Construye APIs robustas y servidores escalables con Node.js. Aprende Express, MongoDB y autenticación.',
-        contents: [
-            'Fundamentos de Node.js',
-            'Express.js Framework',
-            'Bases de Datos NoSQL',
-            'APIs RESTful',
-            'Autenticación JWT',
-            'Testing y Debugging',
-            'Deployment y CI/CD'
-        ],
-        tasks: [
-            'API: Sistema de Usuarios',
-            'Quiz: Express y Middleware',
-            'Proyecto: Blog API',
-            'Proyecto Final: E-commerce Backend'
-        ],
-        progress: 80,
-        duration: '20 horas',
-        difficulty: 'Avanzado',
-        instructor: 'David Martínez',
-        rating: 4.6,
-        students: 850,
-        category: 'programming',
-        tags: ['nodejs', 'backend', 'api', 'javascript'],
-        lastAccessed: '2024-01-14',
-        estimatedTime: '4h restantes',
-        thumbnail: 'https://images.unsplash.com/photo-1555066931-4365d14bab8c?w=400&h=250&fit=crop',
-        certificate: true
-    },
-    {
-        id: 5,
-        title: 'Python para Data Science',
-        description: 'Aprende Python para análisis de datos, machine learning y visualización. Domina pandas, numpy y matplotlib.',
-        contents: [
-            'Python Básico',
-            'Pandas para Análisis',
-            'NumPy para Cálculos',
-            'Matplotlib y Seaborn',
-            'Machine Learning Básico',
-            'Jupyter Notebooks',
-            'Proyectos de Data Science'
-        ],
-        tasks: [
-            'Análisis: Dataset de Ventas',
-            'Quiz: Pandas y NumPy',
-            'Proyecto: Dashboard de Datos',
-            'Proyecto Final: Predicción de Precios'
-        ],
-        progress: 100,
-        duration: '18 horas',
-        difficulty: 'Intermedio',
-        instructor: 'Laura Fernández',
-        rating: 4.9,
-        students: 1650,
-        category: 'data-science',
-        tags: ['python', 'data-science', 'machine-learning', 'analytics'],
-        lastAccessed: '2024-01-08',
-        estimatedTime: 'Completado',
-        thumbnail: 'https://images.unsplash.com/photo-1526379095098-d400fd0bf935?w=400&h=250&fit=crop',
-        certificate: true
-    },
-    {
-        id: 6,
-        title: 'UX/UI Design Fundamentals',
-        description: 'Aprende los principios fundamentales del diseño de experiencia de usuario y interfaces modernas.',
-        contents: [
-            'Principios de UX',
-            'Research y User Testing',
-            'Wireframing y Prototyping',
-            'Design Systems',
-            'Figma y Herramientas',
-            'Accesibilidad',
-            'Portfolio de Proyectos'
-        ],
-        tasks: [
-            'Research: Análisis de Competencia',
-            'Proyecto: App de Fitness',
-            'Prototipo: E-commerce',
-            'Proyecto Final: Portfolio UX'
-        ],
-        progress: 30,
-        duration: '16 horas',
-        difficulty: 'Principiante',
-        instructor: 'Sofia Rodríguez',
-        rating: 4.5,
-        students: 720,
-        category: 'design',
-        tags: ['ux', 'ui', 'design', 'prototyping'],
-        lastAccessed: '2024-01-13',
-        estimatedTime: '11h restantes',
-        thumbnail: 'https://images.unsplash.com/photo-1581291518857-4e27b48ff24e?w=400&h=250&fit=crop',
-        certificate: false
-    },
-    {
-        id: 7,
-        title: 'DevOps y CI/CD',
-        description: 'Aprende prácticas de DevOps, automatización de deployment y integración continua para proyectos modernos.',
-        contents: [
-            'Fundamentos de DevOps',
-            'Docker y Contenedores',
-            'Kubernetes Básico',
-            'GitHub Actions',
-            'AWS/Azure Básico',
-            'Monitoring y Logs',
-            'Security en DevOps'
-        ],
-        tasks: [
-            'Proyecto: Pipeline CI/CD',
-            'Quiz: Docker y Kubernetes',
-            'Lab: AWS Deployment',
-            'Proyecto Final: Infraestructura como Código'
-        ],
-        progress: 15,
-        duration: '22 horas',
-        difficulty: 'Avanzado',
-        instructor: 'Roberto Silva',
-        rating: 4.4,
-        students: 480,
-        category: 'devops',
-        tags: ['devops', 'docker', 'kubernetes', 'aws', 'ci-cd'],
-        lastAccessed: '2024-01-11',
-        estimatedTime: '19h restantes',
-        thumbnail: 'https://images.unsplash.com/photo-1451187580459-43490279c0fa?w=400&h=250&fit=crop',
-        certificate: false
-    },
-    {
-        id: 8,
-        title: 'Mobile App Development',
-        description: 'Desarrolla aplicaciones móviles nativas para iOS y Android usando React Native y Flutter.',
-        contents: [
-            'React Native Básico',
-            'Flutter Fundamentals',
-            'State Management',
-            'APIs y Backend',
-            'Testing Mobile Apps',
-            'App Store Deployment',
-            'Performance Optimization'
-        ],
-        tasks: [
-            'App: Todo List',
-            'Proyecto: Weather App',
-            'Quiz: React Native',
-            'Proyecto Final: Social Media App'
-        ],
-        progress: 70,
-        duration: '25 horas',
-        difficulty: 'Intermedio',
-        instructor: 'Carmen Vega',
-        rating: 4.8,
-        students: 920,
-        category: 'mobile',
-        tags: ['react-native', 'flutter', 'mobile', 'ios', 'android'],
-        lastAccessed: '2024-01-09',
-        estimatedTime: '8h restantes',
-        thumbnail: 'https://images.unsplash.com/photo-1512941937669-90a1b58e7e9c?w=400&h=250&fit=crop',
-        certificate: true
-    }
-];
+// catalog: cursos publicados de GET /api/courses — lo que muestra la cuadrícula.
+// courses: cursos en los que el usuario está inscrito (incluye archivados) —
+//          alimenta los KPI y el modal de analytics.
+let catalog = [];
+let courses = [];
+let currentUser = null;      // de /auth/check (el servidor manda)
+const cardErrors = {};       // courseId → último error de la API para esa tarjeta
+const busyCourses = new Set();
 
-// ==================== //
-// DATOS DE INSTRUCTORES
-// ==================== //
-const instructors = {
-    'Ana García': {
-        name: 'Ana García',
-        photo: 'https://images.unsplash.com/photo-1494790108755-2616b612b786?w=300&h=300&fit=crop&crop=face',
-        title: 'Senior JavaScript Developer',
-        experience: '8+ años',
-        specialization: 'Frontend Development, React, Vue.js',
-        description: 'Desarrolladora senior con amplia experiencia en JavaScript moderno y frameworks frontend. Ha trabajado en empresas como Google y Meta, y ha contribuido a proyectos open source populares. Apasionada por enseñar y compartir conocimiento.',
-        skills: ['JavaScript', 'React', 'Vue.js', 'TypeScript', 'Node.js'],
-        certifications: ['Google Developer Expert', 'Microsoft MVP'],
-        students: 15000,
-        courses: 12,
-        rating: 4.9
-    },
-    'Carlos Ruiz': {
-        name: 'Carlos Ruiz',
-        photo: 'https://images.unsplash.com/photo-1507003211169-0a1dd7228f2d?w=300&h=300&fit=crop&crop=face',
-        title: 'UI/UX Design Specialist',
-        experience: '10+ años',
-        specialization: 'Web Design, CSS, Design Systems',
-        description: 'Diseñador especializado en interfaces de usuario y experiencia de usuario. Ha diseñado productos para startups y empresas Fortune 500. Experto en CSS moderno, diseño responsive y sistemas de diseño.',
-        skills: ['UI/UX Design', 'CSS', 'Figma', 'Adobe Creative Suite', 'Design Systems'],
-        certifications: ['Adobe Certified Expert', 'Figma Design Leader'],
-        students: 12000,
-        courses: 8,
-        rating: 4.8
-    },
-    'María López': {
-        name: 'María López',
-        photo: 'https://images.unsplash.com/photo-1438761681033-6461ffad8d80?w=300&h=300&fit=crop&crop=face',
-        title: 'Full Stack Developer',
-        experience: '6+ años',
-        specialization: 'React, Node.js, Full Stack Development',
-        description: 'Desarrolladora full stack con experiencia en React y Node.js. Ha construido aplicaciones escalables para startups y empresas. Apasionada por las mejores prácticas y arquitectura de software.',
-        skills: ['React', 'Node.js', 'MongoDB', 'Express', 'TypeScript'],
-        certifications: ['AWS Certified Developer', 'MongoDB Developer'],
-        students: 18000,
-        courses: 15,
-        rating: 4.7
-    },
-    'David Martínez': {
-        name: 'David Martínez',
-        photo: 'https://images.unsplash.com/photo-1472099645785-5658abf4ff4e?w=300&h=300&fit=crop&crop=face',
-        title: 'Database Architect',
-        experience: '12+ años',
-        specialization: 'PostgreSQL, Database Design, Performance',
-        description: 'Arquitecto de bases de datos con más de 12 años de experiencia. Ha diseñado y optimizado bases de datos para empresas de alto tráfico. Experto en PostgreSQL, MySQL y NoSQL.',
-        skills: ['PostgreSQL', 'MySQL', 'MongoDB', 'Redis', 'Database Design'],
-        certifications: ['PostgreSQL Certified Professional', 'Oracle Certified Expert'],
-        students: 8000,
-        courses: 6,
-        rating: 4.6
-    },
-    'Laura Sánchez': {
-        name: 'Laura Sánchez',
-        photo: 'https://images.unsplash.com/photo-1544005313-94ddf0286df2?w=300&h=300&fit=crop&crop=face',
-        title: 'Data Scientist',
-        experience: '7+ años',
-        specialization: 'Python, Machine Learning, Data Analysis',
-        description: 'Científica de datos con experiencia en machine learning y análisis de datos. Ha trabajado en proyectos de IA para empresas de tecnología. Experta en Python, pandas, numpy y scikit-learn.',
-        skills: ['Python', 'Machine Learning', 'Pandas', 'NumPy', 'Scikit-learn'],
-        certifications: ['Google Data Analytics', 'IBM Data Science'],
-        students: 20000,
-        courses: 10,
-        rating: 4.9
-    },
-    'Roberto Fernández': {
-        name: 'Roberto Fernández',
-        photo: 'https://images.unsplash.com/photo-1500648767791-00dcc994a43e?w=300&h=300&fit=crop&crop=face',
-        title: 'Backend Engineer',
-        experience: '9+ años',
-        specialization: 'Node.js, APIs, Microservices',
-        description: 'Ingeniero backend especializado en Node.js y arquitectura de microservicios. Ha construido APIs escalables para empresas de e-commerce y fintech. Experto en performance y seguridad.',
-        skills: ['Node.js', 'Express', 'MongoDB', 'Docker', 'Kubernetes'],
-        certifications: ['Node.js Certified Developer', 'Docker Certified Associate'],
-        students: 14000,
-        courses: 9,
-        rating: 4.8
+class ApiError extends Error {
+    constructor(message, status) { super(message); this.status = status; }
+}
+
+// fetch + JSON; 401 → a login (sesión caducada o cuenta desactivada);
+// otros errores → ApiError con el mensaje que devolvió la API.
+async function apiRequest(method, url) {
+    let res;
+    try {
+        res = await fetch(url, { method, credentials: 'include', headers: { Accept: 'application/json' } });
+    } catch (_) {
+        throw new ApiError('No se pudo conectar con el servidor. Intenta nuevamente.', 0);
     }
+    let body = null;
+    try { body = await res.json(); } catch (_) { /* sin cuerpo JSON */ }
+    if (res.status === 401) {
+        window.location.href = '/html/login.html';
+        throw new ApiError((body && body.error) || 'Sesión no válida', 401);
+    }
+    if (!res.ok) throw new ApiError((body && body.error) || `Error ${res.status}`, res.status);
+    return body;
+}
+
+function escapeHtml(value) {
+    return String(value ?? '').replace(/[&<>"']/g, ch => (
+        { '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[ch]
+    ));
+}
+
+// Miniatura local (data: SVG) por categoría: las imágenes externas las bloquea la CSP.
+const CATEGORY_COLORS = {
+    'Tecnología': ['#6366f1', '#0ea5e9'],
+    'Ciencias':   ['#10b981', '#0ea5e9'],
+    'Diseño':     ['#f43f5e', '#f59e0b'],
+    'Negocios':   ['#f59e0b', '#ef4444'],
+    'Idiomas':    ['#8b5cf6', '#ec4899']
 };
+function courseThumbnail(category) {
+    const [a, b] = CATEGORY_COLORS[category] || ['#6366f1', '#818cf8'];
+    const svg = `<svg xmlns='http://www.w3.org/2000/svg' width='400' height='250'>` +
+        `<defs><linearGradient id='g' x1='0' y1='0' x2='1' y2='1'>` +
+        `<stop offset='0' stop-color='${a}'/><stop offset='1' stop-color='${b}'/></linearGradient></defs>` +
+        `<rect width='400' height='250' fill='url(#g)'/>` +
+        `<text x='24' y='224' font-family='Inter,Arial,sans-serif' font-size='22' font-weight='600' ` +
+        `fill='rgba(255,255,255,.9)'>${escapeHtml(category)}</text></svg>`;
+    return 'data:image/svg+xml;charset=utf-8,' + encodeURIComponent(svg);
+}
+
+// Fila de la API → forma que usa la UI existente (solo datos reales).
+function toUiCourse(row, favorites) {
+    const enrolled = row.enrolled === 1;
+    return {
+        id: row.id,
+        title: row.title,
+        description: row.description || '',
+        category: row.category,
+        difficulty: row.level,
+        duration: `${row.duration_h} horas`,
+        durationHours: row.duration_h,
+        instructor: row.teacher_name || 'Sin profesor asignado',
+        teacherId: row.teacher_id,
+        price: row.price,
+        status: row.status,
+        enrolled,
+        progress: enrolled ? row.progress : 0,
+        favorite: favorites.has(row.id),
+        tags: [row.category, row.level, row.teacher_name].filter(Boolean),
+        thumbnail: courseThumbnail(row.category),
+        contents: [],
+        tasks: [],
+        rating: null
+    };
+}
+
+async function loadCatalog() {
+    const rows = await apiRequest('GET', '/api/courses');
+    const favorites = new Set(loadPrefs().favorites || []);
+    catalog = rows.filter(r => r.status === 'published').map(r => toUiCourse(r, favorites));
+    courses = rows.filter(r => r.enrolled === 1).map(r => toUiCourse(r, favorites));
+}
+
+async function loadCurrentUser() {
+    const res = await fetch('/auth/check', { credentials: 'include' });
+    const data = await res.json();
+    if (!data.authenticated) {
+        window.location.href = '/html/login.html';
+        throw new ApiError('Sesión no válida', 401);
+    }
+    return data.user;
+}
+
+const isStudent = () => currentUser && currentUser.role === 'student';
+
+function averageProgress(list) {
+    return list.length ? Math.round(list.reduce((sum, c) => sum + c.progress, 0) / list.length) : 0;
+}
+
+// Perfil del profesor (reverso de la tarjeta) con datos reales del catálogo.
+function instructorProfile(course) {
+    const taught = course.teacherId == null ? [course] : catalog.filter(c => c.teacherId === course.teacherId);
+    const categories = [...new Set(taught.map(c => c.category))];
+    return {
+        name: course.instructor,
+        photo: '../img/default-avatar.png',
+        title: 'Profesor',
+        specialization: categories.join(', '),
+        description: `Imparte ${taught.length} curso(s) publicados en Lumina LMS.`,
+        skills: [...new Set(taught.map(c => c.difficulty))],
+        courses: taught.length
+    };
+}
 
 // Variables globales
-let filteredCourses = [...courses];
+let filteredCourses = [];
 let currentFilter = 'all';
 let currentView = 'grid';
+let currentSearch = '';
 
 // ==================== //
 // INICIALIZACIÓN
@@ -390,25 +169,44 @@ document.addEventListener('DOMContentLoaded', function() {
     
     initializeApp();
     setupEventListeners();
-    renderCourses();
-    updateStats();
-    animateHeroSection();
-    
-    console.log('Aplicación inicializada correctamente');
+    loadAndRender();
 });
 
 function initializeApp() {
-    // Inicializar estadísticas
-    updateOverallProgress();
-    updateCourseStats();
-    
     // Configurar animaciones
     setupAnimations();
     
-    // Cargar estado guardado
+    // Preferencias guardadas (vista, filtro, búsqueda, favoritos)
     loadSavedState();
-    
-    // Eliminamos la detección de desbordamiento ya que ahora usamos scroll
+}
+
+// Carga usuario + catálogo desde el servidor y pinta la página.
+async function loadAndRender() {
+    coursesContainer.innerHTML = '<div class="catalog-status" role="status">Cargando cursos…</div>';
+    try {
+        currentUser = await loadCurrentUser();
+        await loadCatalog();
+    } catch (err) {
+        if (err.status !== 401) {
+            coursesContainer.innerHTML =
+                `<div class="catalog-status catalog-status-error" role="alert">No se pudieron cargar los cursos: ${escapeHtml(err.message)}</div>`;
+        }
+        return;
+    }
+    applyFilters();
+    updateStats();
+    updateOverallProgress();
+    updateCourseStats();
+    animateHeroSection();
+    console.log('Aplicación inicializada correctamente');
+}
+
+// Tras inscribirse/abandonar: el servidor es la fuente de verdad.
+async function reloadCatalog() {
+    await loadCatalog();
+    applyFilters(false);
+    updateStats();
+    updateCourseStats();
 }
 
 // ==================== //
@@ -457,7 +255,7 @@ function setupEventListeners() {
 // ==================== //
 // RENDERIZADO DE CURSOS
 // ==================== //
-function renderCourses() {
+function renderCourses(animate = true) {
     console.log('Renderizando cursos...', filteredCourses.length);
     
     if (filteredCourses.length === 0) {
@@ -474,45 +272,48 @@ function renderCourses() {
         console.log('Tarjeta creada:', course.title);
     });
 
-    // Animar cards
-    animateCards();
+    // Animar cards (solo en la carga inicial y al filtrar, no tras cada acción)
+    if (animate) animateCards();
     
     // Eliminamos la detección de desbordamiento ya que ahora usamos scroll
 }
 
 function createCourseCard(course, index) {
-    console.log('Creando tarjeta para:', course.title);
-    
     const card = document.createElement('div');
     card.className = 'course-card';
+    card.dataset.courseId = course.id;
     card.style.animationDelay = `${index * 0.1}s`;
-    
+
     const difficultyColor = getDifficultyColor(course.difficulty);
-    const progressPercentage = course.progress;
-    const isCompleted = course.progress === 100;
-    const instructor = instructors[course.instructor] || {
-        name: course.instructor,
-        photo: 'https://images.unsplash.com/photo-1516321318423-f06f85e504b3?w=300&h=300&fit=crop&crop=face',
-        title: 'Instructor',
-        experience: '5+ años',
-        specialization: 'Desarrollo Web',
-        description: 'Instructor experimentado con amplia experiencia en desarrollo web y tecnologías modernas.',
-        skills: ['Web Development', 'JavaScript', 'HTML', 'CSS'],
-        certifications: ['Web Development Certified'],
-        students: 5000,
-        courses: 5,
-        rating: 4.5
-    };
+    const instructor = instructorProfile(course);
+    const title = escapeHtml(course.title);
+    const busy = busyCourses.has(course.id);
+    const error = cardErrors[course.id];
+
+    // Acciones: solo los estudiantes se inscriben (la API responde 403 al resto).
+    let actions = '';
+    if (isStudent()) {
+        actions = course.enrolled
+            ? `<button class="btn btn-primary btn-sm" data-action="continue" ${busy ? 'disabled' : ''}>
+                   <i class="fas fa-play me-1"></i>Continuar
+               </button>
+               <button class="btn btn-outline-danger btn-sm" data-action="leave" ${busy ? 'disabled' : ''}>
+                   <i class="fas fa-sign-out-alt me-1"></i>Abandonar
+               </button>`
+            : `<button class="btn btn-primary btn-sm" data-action="enroll" ${busy ? 'disabled' : ''}>
+                   <i class="fas fa-plus me-1"></i>Inscribirme
+               </button>`;
+    }
 
     card.innerHTML = `
         <div class="card-inner">
             <!-- Frente de la tarjeta -->
             <div class="card-front">
                 <div class="course-image">
-                    <img src="${course.thumbnail}" alt="${course.title}" onerror="this.src='https://images.unsplash.com/photo-1516321318423-f06f85e504b3?w=400&h=250&fit=crop'">
+                    <img src="${course.thumbnail}" alt="${title}">
                     <div class="course-overlay">
-                        <button class="continue-btn" onclick="event.stopPropagation(); continueCourse(${course.id})">
-                            Continuar
+                        <button class="continue-btn" data-action="details">
+                            ${course.enrolled ? 'Continuar' : 'Ver detalles'}
                         </button>
                     </div>
                 </div>
@@ -521,114 +322,95 @@ function createCourseCard(course, index) {
                     <div class="course-header">
                         <div class="course-difficulty" style="color: ${difficultyColor}">
                             <i class="fas fa-signal"></i>
-                            ${course.difficulty}
+                            ${escapeHtml(course.difficulty)}
                         </div>
                     </div>
                     
-                    <div class="course-title">${course.title}</div>
-                    <p class="course-description">${course.description}</p>
+                    <div class="course-title">${title}</div>
+                    <p class="course-description">${escapeHtml(course.description)}</p>
                     
                     <div class="course-meta">
                         <span class="meta-item">
                             <i class="fas fa-clock"></i>
-                            ${course.duration}
+                            ${escapeHtml(course.duration)}
                         </span>
-                        <span class="meta-item instructor-item" onclick="event.stopPropagation(); flipCard(this)">
+                        <span class="meta-item instructor-item">
                             <i class="fas fa-user-tie"></i>
-                            ${course.instructor}
+                            ${escapeHtml(course.instructor)}
                             <i class="fas fa-info-circle ms-1"></i>
                         </span>
                     </div>
 
                     <div class="course-progress">
-                        <div class="progress-label">Progreso del curso</div>
+                        <div class="progress-label">${course.enrolled ? 'Progreso del curso' : 'Aún no estás inscrito'}</div>
                         <div class="progress-bar">
-                            <div class="progress-fill" style="width: ${progressPercentage}%"></div>
+                            <div class="progress-fill" style="width: ${course.progress}%"></div>
                         </div>
-                        <span class="progress-percentage">${progressPercentage}%</span>
+                        <span class="progress-percentage">${course.enrolled ? course.progress + '%' : '—'}</span>
                     </div>
 
                     <div class="course-stats">
                         <div class="stat-item">
-                            <i class="fas fa-star"></i>
-                            <span>${course.rating}</span>
+                            <i class="fas fa-tag"></i>
+                            <span>${escapeHtml(course.category)}</span>
                         </div>
                         <div class="stat-item">
-                            <i class="fas fa-users"></i>
-                            <span>${course.students.toLocaleString()}</span>
+                            <i class="fas fa-dollar-sign"></i>
+                            <span>${course.price ? course.price : 'Gratis'}</span>
                         </div>
                         <div class="stat-item">
-                            <i class="fas fa-certificate"></i>
-                            <span>${course.certificate ? 'Sí' : 'No'}</span>
+                            <i class="fas fa-user-check"></i>
+                            <span class="enrollment-state">${course.enrolled ? 'Inscrito' : 'Disponible'}</span>
                         </div>
                     </div>
 
                     <div class="course-footer">
-                        <button class="btn btn-primary btn-sm" onclick="event.stopPropagation(); continueCourse(${course.id})">
-                            <i class="fas fa-play me-1"></i>Continuar
-                        </button>
-                        <button class="btn btn-outline-primary btn-sm" onclick="event.stopPropagation(); toggleFavorite(${course.id})">
+                        ${actions}
+                        <button class="btn btn-outline-primary btn-sm" data-action="favorite" aria-label="Favorito">
                             <i class="fas fa-heart"></i>
                         </button>
                     </div>
+                    <div class="course-action-error" role="alert" ${error ? '' : 'hidden'}>${escapeHtml(error || '')}</div>
                 </div>
             </div>
 
-            <!-- Reverso de la tarjeta (Perfil del instructor) -->
+            <!-- Reverso de la tarjeta (Perfil del profesor) -->
             <div class="card-back">
                 <div class="instructor-profile">
                     <div class="instructor-header">
                         <div class="instructor-photo">
-                            <img src="${instructor.photo}" alt="${instructor.name}" onerror="this.src='https://images.unsplash.com/photo-1516321318423-f06f85e504b3?w=300&h=300&fit=crop&crop=face'">
+                            <img src="${instructor.photo}" alt="${escapeHtml(instructor.name)}">
                         </div>
                         <div class="instructor-info">
-                            <h3 class="instructor-name">${instructor.name}</h3>
+                            <h3 class="instructor-name">${escapeHtml(instructor.name)}</h3>
                             <p class="instructor-title">${instructor.title}</p>
-                            <div class="instructor-rating">
-                                <i class="fas fa-star"></i>
-                                <span>${instructor.rating}</span>
-                                <span class="instructor-experience">${instructor.experience}</span>
-                            </div>
                         </div>
                     </div>
 
                     <div class="instructor-description">
-                        <p>${instructor.description.length > 120 ? instructor.description.substring(0, 120) + '...' : instructor.description}</p>
+                        <p>${escapeHtml(instructor.description)}</p>
                     </div>
 
                     <div class="instructor-specialization">
                         <h4>Especialización</h4>
-                        <p>${instructor.specialization}</p>
+                        <p>${escapeHtml(instructor.specialization)}</p>
                     </div>
 
                     <div class="instructor-skills">
-                        <h4>Habilidades Principales</h4>
+                        <h4>Niveles que imparte</h4>
                         <div class="skills-tags">
-                            ${instructor.skills.slice(0, 4).map(skill => `<span class="skill-tag">${skill}</span>`).join('')}
-                            ${instructor.skills.length > 4 ? `<span class="skill-tag">+${instructor.skills.length - 4} más</span>` : ''}
+                            ${instructor.skills.map(skill => `<span class="skill-tag">${escapeHtml(skill)}</span>`).join('')}
                         </div>
                     </div>
 
                     <div class="instructor-stats">
                         <div class="instructor-stat">
-                            <i class="fas fa-users"></i>
-                            <span>${instructor.students.toLocaleString()} estudiantes</span>
-                        </div>
-                        <div class="instructor-stat">
                             <i class="fas fa-book"></i>
-                            <span>${instructor.courses} cursos</span>
+                            <span>${instructor.courses} curso(s)</span>
                         </div>
                     </div>
 
-                    <div class="instructor-certifications">
-                        <h4>Certificaciones Destacadas</h4>
-                        <div class="certifications-list">
-                            ${instructor.certifications.slice(0, 2).map(cert => `<span class="certification-tag">${cert}</span>`).join('')}
-                            ${instructor.certifications.length > 2 ? `<span class="certification-tag">+${instructor.certifications.length - 2} más</span>` : ''}
-                        </div>
-                    </div>
-
-                    <button class="btn btn-outline-primary btn-sm flip-back-btn" onclick="event.stopPropagation(); flipCardBack(this)">
+                    <button class="btn btn-outline-primary btn-sm flip-back-btn">
                         <i class="fas fa-arrow-left me-1"></i>Volver al curso
                     </button>
                 </div>
@@ -636,15 +418,84 @@ function createCourseCard(course, index) {
         </div>
     `;
 
-    // Agregar evento para abrir modal al hacer clic en la tarjeta
+    // Botones de acción (no abren el modal)
+    card.querySelectorAll('[data-action]').forEach(btn => {
+        btn.addEventListener('click', (e) => {
+            e.stopPropagation();
+            const action = btn.dataset.action;
+            if (action === 'enroll')   enrollInCourse(course);
+            if (action === 'leave')    leaveCourse(course);
+            if (action === 'favorite') toggleFavorite(course.id);
+            if (action === 'continue' || action === 'details') openCourseModal(course);
+        });
+    });
+
+    // Girar la tarjeta (perfil del profesor). Sin onclick en línea: la CSP los bloquea.
+    card.querySelector('.instructor-item').addEventListener('click', (e) => { e.stopPropagation(); flipCard(e.currentTarget); });
+    card.querySelector('.flip-back-btn').addEventListener('click', (e) => { e.stopPropagation(); flipCardBack(e.currentTarget); });
+
+    // Clic en la tarjeta abre el modal de detalles
     card.addEventListener('click', (e) => {
         if (!e.target.closest('.instructor-item') && !e.target.closest('.flip-back-btn')) {
             openCourseModal(course);
         }
     });
 
-    console.log('Tarjeta creada exitosamente para:', course.title);
     return card;
+}
+
+// ==================== //
+// INSCRIPCIÓN (API)
+// ==================== //
+async function runCourseAction(course, method, successMessage) {
+    if (busyCourses.has(course.id)) return;
+    busyCourses.add(course.id);
+    delete cardErrors[course.id];
+    const card = coursesContainer.querySelector(`.course-card[data-course-id="${course.id}"]`);
+    if (card) {
+        card.querySelectorAll('.course-footer button').forEach(b => { b.disabled = true; });
+        const errBox = card.querySelector('.course-action-error');
+        if (errBox) errBox.hidden = true;
+    }
+    let error = null;
+    try {
+        await apiRequest(method, `/api/enroll/${course.id}`);
+    } catch (err) {
+        error = err;
+    }
+    busyCourses.delete(course.id);
+    if (error && error.status === 401) return; // redirigiendo a login
+    try {
+        await reloadCatalog(); // también tras un error: el estado local puede estar desfasado
+    } catch (reloadErr) {
+        if (!error) error = reloadErr;
+    }
+    const alertBox = document.getElementById('catalogAlert');
+    if (alertBox) alertBox.hidden = true;
+    if (error) {
+        cardErrors[course.id] = error.message;
+        renderCourses(false);
+        // Si el curso ya no está en el catálogo (p. ej. lo archivaron), no hay
+        // tarjeta donde mostrar el error: se muestra arriba de la cuadrícula.
+        const shown = coursesContainer.querySelector(`.course-card[data-course-id="${course.id}"]`);
+        if (!shown && alertBox) {
+            alertBox.textContent = `${course.title}: ${error.message}`;
+            alertBox.hidden = false;
+        }
+        showNotification(error.message, 'error');
+    } else {
+        showNotification(successMessage);
+    }
+}
+
+function enrollInCourse(course) {
+    return runCourseAction(course, 'POST', `Te inscribiste en ${course.title}`);
+}
+
+function leaveCourse(course) {
+    const ok = window.confirm(`¿Abandonar "${course.title}"? Se borrará tu progreso en este curso.`);
+    if (!ok) return;
+    return runCourseAction(course, 'DELETE', `Abandonaste ${course.title}`);
 }
 
 // ==================== //
@@ -666,8 +517,8 @@ function setFilter(filter) {
     applyFilters();
 }
 
-function applyFilters() {
-    filteredCourses = courses.filter(course => {
+function applyFilters(animate = true) {
+    filteredCourses = catalog.filter(course => {
         const matchesSearch = course.title.toLowerCase().includes(currentSearch) ||
                             course.description.toLowerCase().includes(currentSearch) ||
                             course.tags.some(tag => tag.toLowerCase().includes(currentSearch));
@@ -680,7 +531,7 @@ function applyFilters() {
         return matchesSearch && matchesFilter;
     });
     
-    renderCourses();
+    renderCourses(animate);
 }
 
 // ==================== //
@@ -735,6 +586,12 @@ function updateModalContent(course) {
         courseImage.alt = course.title;
     }
     
+    // Datos reales del curso (antes: valores de ejemplo fijos en el HTML)
+    const setText = (id, value) => { const el = document.getElementById(id); if (el) el.textContent = value; };
+    setText('completedLessons', course.enrolled ? `${course.progress}%` : '—');
+    setText('timeSpent', course.duration);
+    setText('lastActivity', course.enrolled ? 'Inscrito' : 'No inscrito');
+
     // Actualizar progreso
     updateModalProgress(course);
     
@@ -780,64 +637,27 @@ function updateModalContentList(course) {
 // ==================== //
 // FUNCIONES DE PROGRESO
 // ==================== //
+// "Continuar": abre los detalles del curso. (Antes simulaba progreso en el
+// navegador o saltaba a páginas de ejemplo por id; el progreso real vive en la API.)
 function continueCourse(courseId) {
-    // Si no se proporciona courseId, usar selectedCourse
     if (!courseId && selectedCourse) {
         courseId = selectedCourse.id;
     }
-    
-    const course = courses.find(c => c.id === courseId);
-    if (!course) return;
-    
-    // Navegar a la página del curso correspondiente
-    switch(courseId) {
-        case 1: // JavaScript desde Cero
-            window.location.href = 'cursos/javascript-desde-cero.html';
-            break;
-        case 2: // HTML y CSS Avanzado
-            window.location.href = 'cursos/html-css-avanzado.html';
-            break;
-        case 3: // React para Principiantes
-            window.location.href = 'cursos/react-para-principiantes.html';
-            break;
-        default:
-            // Para otros cursos, simular progreso como antes
-            course.progress = Math.min(course.progress + 10, 100);
-            renderCourses();
-            updateStats();
-            showNotification(`¡Progreso actualizado! ${course.title} - ${course.progress}%`);
-            saveState();
-            break;
-    }
+    const course = catalog.find(c => c.id === courseId) || courses.find(c => c.id === courseId);
+    if (course) openCourseModal(course);
 }
 
+// KPI de la cabecera: sobre los cursos en los que el estudiante está inscrito.
 function updateStats() {
-    const totalCourses = courses.length;
-    const completedCourses = courses.filter(c => c.progress === 100).length;
-    const inProgressCourses = courses.filter(c => c.progress > 0 && c.progress < 100).length;
-    const totalProgress = Math.round(courses.reduce((sum, c) => sum + c.progress, 0) / totalCourses);
-    
-    // Actualizar estadísticas en el hero (verificar que existan)
-    const totalCoursesElement = document.getElementById('totalCourses');
-    const totalProgressElement = document.getElementById('totalProgress');
-    const totalHoursElement = document.getElementById('totalHours');
-    
-    if (totalCoursesElement) totalCoursesElement.textContent = totalCourses;
-    if (totalProgressElement) totalProgressElement.textContent = `${totalProgress}%`;
-    if (totalHoursElement) totalHoursElement.textContent = `${courses.reduce((sum, c) => sum + parseInt(c.duration), 0)}h`;
-    
-    // Actualizar progreso general (verificar que existan)
-    const overallProgressElement = document.getElementById('overallProgress');
-    const overallProgressBarElement = document.getElementById('overallProgressBar');
-    const completedCoursesElement = document.getElementById('completedCourses');
-    const inProgressCoursesElement = document.getElementById('inProgressCourses');
-    const completedHoursElement = document.getElementById('completedHours');
-    
-    if (overallProgressElement) overallProgressElement.textContent = `${totalProgress}%`;
-    if (overallProgressBarElement) overallProgressBarElement.style.width = `${totalProgress}%`;
-    if (completedCoursesElement) completedCoursesElement.textContent = completedCourses;
-    if (inProgressCoursesElement) inProgressCoursesElement.textContent = inProgressCourses;
-    if (completedHoursElement) completedHoursElement.textContent = `${Math.round(totalProgress * 0.8)}h`;
+    const totalHours = courses.reduce((sum, c) => sum + c.durationHours, 0);
+    const totalProgress = averageProgress(courses);
+    const set = (id, value) => { const el = document.getElementById(id); if (el) el.textContent = value; };
+
+    set('totalCourses', courses.length);
+    set('totalHoursKpi', `${totalHours}h`);
+    set('overallProgressKpi', `${totalProgress}%`);
+    set('completedCourses', courses.filter(c => c.progress === 100).length);
+    set('inProgressCourses', courses.filter(c => c.progress > 0 && c.progress < 100).length);
 }
 
 // ==================== //
@@ -944,50 +764,6 @@ function hideEmptyState() {
 }
 
 // ==================== //
-// FUNCIONES DE ESTADO
-// ==================== //
-function saveState() {
-    const state = {
-        currentView,
-        currentFilter,
-        currentSearch,
-        courses: courses.map(c => ({ id: c.id, progress: c.progress, favorite: c.favorite }))
-    };
-    localStorage.setItem('coursesState', JSON.stringify(state));
-}
-
-function loadSavedState() {
-    const saved = localStorage.getItem('coursesState');
-    if (saved) {
-        try {
-            const state = JSON.parse(saved);
-            currentView = state.currentView || 'grid';
-            currentFilter = state.currentFilter || 'all';
-            currentSearch = state.currentSearch || '';
-            
-            // Restaurar progreso de cursos
-            state.courses?.forEach(savedCourse => {
-                const course = courses.find(c => c.id === savedCourse.id);
-                if (course) {
-                    course.progress = savedCourse.progress || 0;
-                    course.favorite = savedCourse.favorite || false;
-                }
-            });
-            
-            // Aplicar estado
-            setView(currentView);
-            setFilter(currentFilter);
-            if (currentSearch) {
-                courseSearch.value = currentSearch;
-                applyFilters();
-            }
-        } catch (error) {
-            console.error('Error loading saved state:', error);
-        }
-    }
-}
-
-// ==================== //
 // FUNCIONES PÚBLICAS
 // ==================== //
 window.showQuickStart = function() {
@@ -1016,72 +792,6 @@ window.clearFilters = function() {
     document.querySelector('.filter-btn[data-filter="all"]').classList.add('active');
     applyFilters();
 };
-
-// ==================== //
-// FUNCIONES ADICIONALES
-// ==================== //
-function toggleFavorite(courseId) {
-    const course = courses.find(c => c.id === courseId);
-    if (course) {
-        course.favorite = !course.favorite;
-        renderCourses();
-        saveState();
-        
-        const message = course.favorite ? 'Agregado a favoritos' : 'Removido de favoritos';
-        showNotification(message);
-    }
-}
-
-function startCourse() {
-    if (selectedCourse) {
-        showNotification(`Iniciando ${selectedCourse.title}...`);
-        // Aquí se implementaría la lógica para iniciar el curso
-    }
-}
-
-function addNote() {
-    if (selectedCourse) {
-        const note = prompt('Agregar nota para este curso:');
-        if (note) {
-            const notes = JSON.parse(localStorage.getItem(`courseNotes_${selectedCourse.id}`) || '[]');
-            notes.push({
-                id: Date.now(),
-                text: note,
-                date: new Date().toISOString()
-            });
-            localStorage.setItem(`courseNotes_${selectedCourse.id}`, JSON.stringify(notes));
-            loadCourseNotes(selectedCourse.id);
-            showNotification('Nota agregada exitosamente');
-        }
-    }
-}
-
-function loadCourseNotes(courseId) {
-    const notesList = document.getElementById('notesList');
-    if (!notesList) return;
-    
-    const notes = JSON.parse(localStorage.getItem(`courseNotes_${courseId}`) || '[]');
-    
-    notesList.innerHTML = notes.length === 0 ? 
-        '<p class="text-muted">No hay notas para este curso</p>' : 
-        notes.map(note => `
-            <div class="note-item">
-                <div class="note-content">${note.text}</div>
-                <div class="note-date">${new Date(note.date).toLocaleDateString()}</div>
-                <button class="btn btn-sm btn-outline-danger" onclick="deleteNote(${courseId}, ${note.id})">
-                    <i class="fas fa-trash"></i>
-                </button>
-            </div>
-        `).join('');
-}
-
-function deleteNote(courseId, noteId) {
-    const notes = JSON.parse(localStorage.getItem(`courseNotes_${courseId}`) || '[]');
-    const updatedNotes = notes.filter(note => note.id !== noteId);
-    localStorage.setItem(`courseNotes_${courseId}`, JSON.stringify(updatedNotes));
-    loadCourseNotes(courseId);
-    showNotification('Nota eliminada');
-}
 
 // ==================== //
 // FUNCIONES PARA VOLTEAR TARJETAS
@@ -1152,7 +862,7 @@ function setupAnimations() {
 
 // Función para actualizar el progreso general
 function updateOverallProgress() {
-    const totalProgress = Math.round(courses.reduce((sum, c) => sum + c.progress, 0) / courses.length);
+    const totalProgress = averageProgress(courses);
     const progressBar = document.getElementById('overallProgressBar');
     const progressText = document.getElementById('overallProgress');
     
@@ -1191,20 +901,23 @@ function updateCourseStats() {
 // Función para mostrar notificaciones mejoradas
 function showNotification(message, type = 'success') {
     const toast = document.getElementById('addedToCartToast');
-    if (toast) {
+    if (toast && typeof bootstrap !== 'undefined') {
         const toastBody = toast.querySelector('.toast-body');
         const toastHeader = toast.querySelector('.toast-header');
         
         toastBody.textContent = message;
         
-        // Cambiar color según el tipo
-        if (type === 'error') {
-            toastHeader.className = 'toast-header bg-danger text-white';
-        } else if (type === 'warning') {
-            toastHeader.className = 'toast-header bg-warning text-dark';
-        } else {
-            toastHeader.className = 'toast-header bg-success text-white';
-        }
+        // Título y color según el tipo (el toast de la página dice "Añadido al
+        // carrito" y lleva el color inline, que ganaría a las clases)
+        const titles = {
+            error:   ['fa-exclamation-circle', 'No se pudo completar', 'var(--rose)'],
+            warning: ['fa-exclamation-triangle', 'Atención', 'var(--amber)'],
+            success: ['fa-check-circle', 'Listo', 'var(--emerald)']
+        };
+        const [icon, title, color] = titles[type] || titles.success;
+        const titleEl = toastHeader.querySelector('strong');
+        if (titleEl) titleEl.innerHTML = `<i class="fas ${icon} me-2"></i>${title}`;
+        toastHeader.style.background = color;
         
         const bsToast = new bootstrap.Toast(toast);
         bsToast.show();
@@ -1379,18 +1092,18 @@ function updateAnalyticsStats() {
         const totalCourses = courses.length;
         const completedCourses = courses.filter(c => c.progress === 100).length;
         const activeCourses = totalCourses - completedCourses;
-        const overallProgress = Math.round(courses.reduce((sum, c) => sum + c.progress, 0) / totalCourses);
+        const overallProgress = averageProgress(courses);
         
-        // Calcular métricas adicionales
-        const averageRating = courses.reduce((sum, c) => sum + c.rating, 0) / totalCourses;
+        // Calcular métricas adicionales (no hay calificaciones en la API todavía)
+        const averageRating = null;
         const totalHours = courses.reduce((sum, c) => {
             const hours = parseInt(c.duration.split(' ')[0]);
             return sum + (isNaN(hours) ? 0 : hours);
         }, 0);
         
         const completedHours = Math.round((overallProgress / 100) * totalHours);
-        const averageTimePerCourse = totalHours / totalCourses;
-        const learningEfficiency = Math.round((overallProgress / averageTimePerCourse) * 10);
+        const averageTimePerCourse = totalCourses ? totalHours / totalCourses : 0;
+        const learningEfficiency = averageTimePerCourse ? Math.round((overallProgress / averageTimePerCourse) * 10) : 0;
         
         // Actualizar números en la vista general
         const overallProgressNumber = document.getElementById('overallProgressNumber');
@@ -1401,7 +1114,7 @@ function updateAnalyticsStats() {
         if (overallProgressNumber) overallProgressNumber.textContent = overallProgress + '%';
         if (activeCoursesNumber) activeCoursesNumber.textContent = activeCourses;
         if (totalHoursElement) totalHoursElement.textContent = completedHours + 'h';
-        if (averageGradeElement) averageGradeElement.textContent = averageRating.toFixed(1);
+        if (averageGradeElement) averageGradeElement.textContent = averageRating == null ? '—' : averageRating.toFixed(1);
         
         // Actualizar progreso general en el hero
         const overallProgressHero = document.getElementById('overallProgress');
@@ -1447,7 +1160,7 @@ function updateAdditionalStats(stats) {
             'totalHoursTotal': stats.totalHours + 'h',
             'averageTimePerCourse': stats.averageTimePerCourse.toFixed(1) + 'h',
             'learningEfficiency': stats.learningEfficiency + '%',
-            'averageRating': stats.averageRating.toFixed(1)
+            'averageRating': stats.averageRating == null ? '—' : stats.averageRating.toFixed(1)
         };
         
         Object.entries(elements).forEach(([id, value]) => {
@@ -1549,7 +1262,7 @@ function createOverallProgressChart() {
         canvas.height = 200;
         
         const ctx = canvas.getContext('2d');
-        const progress = Math.round(courses.reduce((sum, c) => sum + c.progress, 0) / courses.length);
+        const progress = averageProgress(courses);
         
         // Dibujar círculo de progreso
         const centerX = canvas.width / 2;
@@ -1937,11 +1650,11 @@ function populateCourseProgressList() {
             progressItem.innerHTML = `
                 <div class="progress-item-info">
                     <div class="progress-item-title">
-                        <h6>${course.title}</h6>
-                        <span class="instructor-name">${course.instructor}</span>
+                        <h6>${escapeHtml(course.title)}</h6>
+                        <span class="instructor-name">${escapeHtml(course.instructor)}</span>
                     </div>
                     <div class="progress-item-details">
-                        <span class="difficulty-badge ${course.difficulty.toLowerCase()}">${course.difficulty}</span>
+                        <span class="difficulty-badge ${escapeHtml(course.difficulty.toLowerCase())}">${escapeHtml(course.difficulty)}</span>
                         <span class="time-remaining">${course.timeRemaining}h restantes</span>
                     </div>
                 </div>
@@ -1952,7 +1665,7 @@ function populateCourseProgressList() {
                 <div class="progress-item-actions">
                     <div class="next-task">
                         <small class="text-muted">Próxima tarea:</small>
-                        <span class="task-name">${course.nextTask}</span>
+                        <span class="task-name">${escapeHtml(course.nextTask)}</span>
                     </div>
                     <div class="performance-score">
                         <span class="score-label">Rendimiento:</span>
@@ -2036,99 +1749,6 @@ function getPerformanceClass(score) {
     return 'poor';
 }
 
-// Función para continuar curso (mantenida para compatibilidad con otros cursos)
-function continueCourseLegacy(courseId) {
-    const course = courses.find(c => c.id === courseId);
-    if (!course) return;
-    
-    // Simular progreso
-    const currentProgress = course.progress;
-    const newProgress = Math.min(currentProgress + 10, 100);
-    course.progress = newProgress;
-    
-    // Actualizar UI
-    renderCourses();
-    updateStats();
-    updateOverallProgress();
-    
-    // Mostrar notificación
-    const progressMessage = newProgress === 100 ? 
-        `¡Felicidades! Has completado ${course.title}` : 
-        `¡Progreso actualizado! ${course.title} - ${newProgress}%`;
-    
-    showNotification(progressMessage, newProgress === 100 ? 'success' : 'info');
-    
-    // Guardar estado
-    saveState();
-    
-    // Si el curso está completado, mostrar certificado
-    if (newProgress === 100) {
-        setTimeout(() => {
-            showCertificate(course);
-        }, 1000);
-    }
-}
-
-// Función para mostrar certificado
-function showCertificate(course) {
-    const certificateModal = document.createElement('div');
-    certificateModal.className = 'certificate-modal course-details-modal active';
-    certificateModal.innerHTML = `
-        <div class="modal-content">
-            <div class="modal-header">
-                <h3><i class="fas fa-certificate me-2"></i>¡Certificado Completado!</h3>
-                <button class="close-modal" onclick="this.closest('.certificate-modal').remove()">
-                    <i class="fas fa-times"></i>
-                </button>
-            </div>
-            <div class="modal-body text-center">
-                <div class="certificate-content">
-                    <div class="certificate-icon">
-                        <i class="fas fa-trophy"></i>
-                    </div>
-                    <h4>¡Felicidades!</h4>
-                    <p>Has completado exitosamente el curso:</p>
-                    <h5 class="text-primary">${course.title}</h5>
-                    <p class="text-muted">Instructor: ${course.instructor}</p>
-                    <p class="text-muted">Fecha de finalización: ${new Date().toLocaleDateString()}</p>
-                    <div class="certificate-actions">
-                        <button class="btn btn-primary" onclick="downloadCertificate(${course.id})">
-                            <i class="fas fa-download me-1"></i>Descargar Certificado
-                        </button>
-                        <button class="btn btn-outline-primary" onclick="shareCertificate(${course.id})">
-                            <i class="fas fa-share me-1"></i>Compartir
-                        </button>
-                    </div>
-                </div>
-            </div>
-        </div>
-    `;
-    
-    document.body.appendChild(certificateModal);
-}
-
-// Función para descargar certificado
-function downloadCertificate(courseId) {
-    showNotification('Descargando certificado...', 'info');
-    // Aquí se implementaría la lógica para descargar el certificado
-    setTimeout(() => {
-        showNotification('Certificado descargado exitosamente');
-    }, 2000);
-}
-
-// Función para compartir certificado
-function shareCertificate(courseId) {
-    if (navigator.share) {
-        navigator.share({
-            title: 'Certificado Completado',
-            text: `He completado el curso en Lumina Learning`,
-            url: window.location.href
-        });
-    } else {
-        showNotification('Función de compartir no disponible en este navegador', 'warning');
-    }
-}
-
 // Función para manejar notas
 function addNote() {
     if (selectedCourse) {
@@ -2160,13 +1780,16 @@ function loadCourseNotes(courseId) {
     } else {
         notesList.innerHTML = notes.map(note => `
             <div class="note-item">
-                <div class="note-content">${note.text}</div>
+                <div class="note-content">${escapeHtml(note.text)}</div>
                 <div class="note-date">${new Date(note.date).toLocaleDateString()}</div>
-                <button class="btn btn-sm btn-outline-danger" onclick="deleteNote(${courseId}, ${note.id})">
+                <button class="btn btn-sm btn-outline-danger" data-note-id="${Number(note.id)}">
                     <i class="fas fa-trash"></i>
                 </button>
             </div>
         `).join('');
+        notesList.querySelectorAll('[data-note-id]').forEach(btn => {
+            btn.addEventListener('click', () => deleteNote(courseId, Number(btn.dataset.noteId)));
+        });
     }
 }
 
@@ -2181,10 +1804,12 @@ function deleteNote(courseId, noteId) {
 
 // Función para manejar favoritos
 function toggleFavorite(courseId) {
-    const course = courses.find(c => c.id === courseId);
+    const course = catalog.find(c => c.id === courseId);
     if (course) {
         course.favorite = !course.favorite;
-        renderCourses();
+        const enrolledCopy = courses.find(c => c.id === courseId);
+        if (enrolledCopy) enrolledCopy.favorite = course.favorite;
+        renderCourses(false);
         saveState();
         
         const message = course.favorite ? 'Agregado a favoritos' : 'Removido de favoritos';
@@ -2203,51 +1828,31 @@ function startCourse() {
     }
 }
 
-// Función para manejar el estado guardado
-function saveState() {
-    const state = {
-        currentView,
-        currentFilter,
-        currentSearch,
-        courses: courses.map(c => ({ 
-            id: c.id, 
-            progress: c.progress, 
-            favorite: c.favorite || false 
-        }))
-    };
-    localStorage.setItem('coursesState', JSON.stringify(state));
+// Preferencias locales (vista, filtro, búsqueda, favoritos). El progreso y las
+// inscripciones NO se guardan aquí: vienen siempre de la API.
+const PREFS_KEY = 'coursesPrefs.v2';
+
+function loadPrefs() {
+    try { return JSON.parse(localStorage.getItem(PREFS_KEY)) || {}; } catch (_) { return {}; }
 }
 
-// Función para cargar estado guardado
+function saveState() {
+    const favorites = catalog.filter(c => c.favorite).map(c => c.id);
+    localStorage.setItem(PREFS_KEY, JSON.stringify({ currentView, currentFilter, currentSearch, favorites }));
+}
+
+// Restaura preferencias antes de cargar datos; applyFilters() se llama tras la carga.
 function loadSavedState() {
-    const saved = localStorage.getItem('coursesState');
-    if (saved) {
-        try {
-            const state = JSON.parse(saved);
-            currentView = state.currentView || 'grid';
-            currentFilter = state.currentFilter || 'all';
-            currentSearch = state.currentSearch || '';
-            
-            // Restaurar progreso de cursos
-            state.courses?.forEach(savedCourse => {
-                const course = courses.find(c => c.id === savedCourse.id);
-                if (course) {
-                    course.progress = savedCourse.progress || 0;
-                    course.favorite = savedCourse.favorite || false;
-                }
-            });
-            
-            // Aplicar estado
-            setView(currentView);
-            setFilter(currentFilter);
-            if (currentSearch) {
-                courseSearch.value = currentSearch;
-                applyFilters();
-            }
-        } catch (error) {
-            console.error('Error loading saved state:', error);
-        }
-    }
+    localStorage.removeItem('coursesState'); // datos de la demo anterior (progreso simulado)
+    const prefs = loadPrefs();
+    currentView   = prefs.currentView   || 'grid';
+    currentFilter = prefs.currentFilter || 'all';
+    currentSearch = prefs.currentSearch || '';
+    setView(currentView);
+    document.querySelectorAll('.filter-btn').forEach(btn => {
+        btn.classList.toggle('active', btn.dataset.filter === currentFilter);
+    });
+    if (courseSearch) courseSearch.value = currentSearch;
 }
 
 // Función para limpiar filtros
@@ -2329,9 +1934,9 @@ function generateRecentActivity() {
                     <i class="${activity.icon}"></i>
                 </div>
                 <div class="activity-content">
-                    <span class="activity-title">${activity.title}</span>
-                    <span class="activity-time">${activity.time}</span>
-                    ${activity.details ? `<small class="activity-details">${activity.details}</small>` : ''}
+                    <span class="activity-title">${escapeHtml(activity.title)}</span>
+                    <span class="activity-time">${escapeHtml(activity.time)}</span>
+                    ${activity.details ? `<small class="activity-details">${escapeHtml(activity.details)}</small>` : ''}
                 </div>
             `;
             activityList.appendChild(activityItem);

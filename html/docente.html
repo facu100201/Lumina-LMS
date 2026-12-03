@@ -384,6 +384,33 @@
     .prog-fill.am { background: linear-gradient(90deg, var(--accent-amber), #fcd34d); }
 
     /* ── Activity feed ── */
+    [hidden] { display: none !important; }
+
+    /* ── Cursos del profesor (API) ── */
+    .panel-empty { padding: 18px 20px; font-size: 12.5px; color: var(--text-3); }
+    .panel-notice { margin: 12px 20px 0; padding: 8px 12px; border-radius: 8px; font-size: 12.5px; background: rgba(16,185,129,.1); color: var(--accent-emerald); }
+    .panel-notice.is-error { background: rgba(244,63,94,.1); color: var(--accent-rose); }
+    .course-actions { display: flex; gap: 6px; flex-shrink: 0; }
+    .row-btn { font-family: inherit; font-size: 11.5px; font-weight: 500; padding: 5px 10px; border-radius: 7px; cursor: pointer;
+               border: 1px solid var(--border); background: transparent; color: var(--text-2); }
+    .row-btn:hover { color: var(--text); border-color: rgba(255,255,255,.15); background: rgba(255,255,255,.04); }
+    .row-btn.primary { border-color: rgba(99,102,241,.4); color: var(--accent-2); }
+    .row-btn.warn { border-color: rgba(245,158,11,.35); color: var(--accent-amber); }
+    .row-btn:disabled { opacity: .5; cursor: wait; }
+    .course-row.selected { background: rgba(99,102,241,.06); }
+    .course-row-error, .form-error { margin-top: 6px; padding: 6px 10px; border-radius: 6px; font-size: 12px; background: rgba(244,63,94,.1); color: var(--accent-rose); }
+    .badge-draft    { background: rgba(245,158,11,.12); color: var(--accent-amber); }
+    .badge-archived { background: rgba(255,255,255,.06); color: var(--text-3); }
+    .student-tag { font-size: 10.5px; padding: 1px 6px; border-radius: 5px; background: rgba(244,63,94,.12); color: var(--accent-rose); margin-left: 4px; }
+    .course-form { display: grid; grid-template-columns: 1fr 1fr; gap: 12px 16px; padding: 16px 20px 20px; }
+    .field { display: flex; flex-direction: column; gap: 5px; font-size: 12px; color: var(--text-2); }
+    .field-wide { grid-column: 1 / -1; }
+    .field input, .field select, .field textarea { font-family: inherit; font-size: 13px; color: var(--text); background: var(--surface);
+               border: 1px solid var(--border); border-radius: 8px; padding: 8px 10px; }
+    .field input:focus, .field select:focus, .field textarea:focus { outline: none; border-color: rgba(99,102,241,.5); }
+    .form-actions { display: flex; gap: 8px; }
+    .tb-btn-primary { border-color: rgba(99,102,241,.45); color: var(--accent-2); }
+
     .activity-item {
       display: flex; align-items: flex-start; gap: 12px;
       padding: 12px 20px;
@@ -456,9 +483,9 @@
 
     <div class="sidebar-footer">
       <div class="user-chip">
-        <div class="user-avatar">P</div>
+        <div class="user-avatar" id="userAvatar">P</div>
         <div class="user-info">
-          <div class="user-name">Prof. Lumina</div>
+          <div class="user-name">Profesor</div>
           <div class="user-role">Docente</div>
         </div>
       </div>
@@ -479,7 +506,7 @@
       <a href="profile.html" class="tb-btn">
         <i class="fas fa-user"></i> Perfil
       </a>
-      <button class="tb-btn tb-btn-danger" onclick="handleLogout()">
+      <button class="tb-btn tb-btn-danger" data-click="handleLogout">
         <i class="fas fa-sign-out-alt"></i> Salir
       </button>
     </div>
@@ -490,34 +517,34 @@
 
     <div class="page-header">
       <div class="page-title">Panel de Profesor</div>
-      <div class="page-sub">Bienvenido de nuevo — Semestre Enero–Junio 2026</div>
+      <div class="page-sub" id="welcome">Bienvenido de nuevo</div>
     </div>
 
-    <!-- KPI grid -->
+    <!-- KPI grid (datos de GET /api/teacher/courses) -->
     <div class="kpi-grid">
       <div class="kpi-cell">
         <div class="kpi-icon indigo"><i class="fas fa-book"></i></div>
-        <div class="kpi-value">8</div>
-        <div class="kpi-label">Cursos Activos</div>
-        <div class="kpi-delta up"><i class="fas fa-arrow-up"></i> +2 este semestre</div>
+        <div class="kpi-value" id="kpiPublished">—</div>
+        <div class="kpi-label">Cursos Publicados</div>
+        <div class="kpi-delta" id="kpiPublishedSub">&nbsp;</div>
+      </div>
+      <div class="kpi-cell">
+        <div class="kpi-icon amber"><i class="fas fa-pencil-alt"></i></div>
+        <div class="kpi-value" id="kpiDrafts">—</div>
+        <div class="kpi-label">Borradores</div>
+        <div class="kpi-delta" id="kpiDraftsSub">&nbsp;</div>
       </div>
       <div class="kpi-cell">
         <div class="kpi-icon emerald"><i class="fas fa-users"></i></div>
-        <div class="kpi-value">156</div>
-        <div class="kpi-label">Estudiantes Inscritos</div>
-        <div class="kpi-delta up"><i class="fas fa-arrow-up"></i> +18 este mes</div>
-      </div>
-      <div class="kpi-cell">
-        <div class="kpi-icon amber"><i class="fas fa-star"></i></div>
-        <div class="kpi-value">4.8</div>
-        <div class="kpi-label">Calificación Promedio</div>
-        <div class="kpi-delta up"><i class="fas fa-arrow-up"></i> +0.2 vs anterior</div>
+        <div class="kpi-value" id="kpiEnrollments">—</div>
+        <div class="kpi-label">Inscripciones</div>
+        <div class="kpi-delta" id="kpiEnrollmentsSub">&nbsp;</div>
       </div>
       <div class="kpi-cell">
         <div class="kpi-icon sky"><i class="fas fa-clock"></i></div>
-        <div class="kpi-value">342</div>
-        <div class="kpi-label">Horas Dictadas</div>
-        <div class="kpi-delta warm"><i class="fas fa-minus"></i> Meta: 400h</div>
+        <div class="kpi-value" id="kpiHours">—</div>
+        <div class="kpi-label">Horas de Contenido</div>
+        <div class="kpi-delta" id="kpiHoursSub">en cursos publicados</div>
       </div>
     </div>
 
@@ -533,7 +560,7 @@
             <div class="panel-title"><i class="fas fa-bolt"></i> Acciones Rápidas</div>
           </div>
           <div class="action-grid">
-            <a class="action-tile" href="#">
+            <a class="action-tile" href="#" id="createCourseTile">
               <div class="tile-icon indigo"><i class="fas fa-plus-circle"></i></div>
               <div class="tile-title">Crear Curso</div>
               <div class="tile-desc">Desarrolla contenido nuevo para tus estudiantes.</div>
@@ -549,7 +576,7 @@
               <div class="tile-icon sky"><i class="fas fa-comments"></i></div>
               <div class="tile-title">Mensajes</div>
               <div class="tile-desc">Responde consultas de estudiantes.</div>
-              <div class="tile-link">Ver (3 nuevos) <i class="fas fa-arrow-right"></i></div>
+              <div class="tile-link">Ver <i class="fas fa-arrow-right"></i></div>
             </a>
             <a class="action-tile" href="#">
               <div class="tile-icon amber"><i class="fas fa-file-alt"></i></div>
@@ -560,125 +587,77 @@
           </div>
         </div>
 
-        <!-- Course list -->
+        <!-- Crear borrador (POST /api/courses) -->
+        <div class="panel" id="createCoursePanel" hidden>
+          <div class="panel-head">
+            <div class="panel-title"><i class="fas fa-plus-circle"></i> Nuevo curso (borrador)</div>
+          </div>
+          <form id="createCourseForm" class="course-form" novalidate>
+            <label class="field field-wide">Título
+              <input name="title" type="text" autocomplete="off">
+            </label>
+            <label class="field field-wide">Descripción
+              <textarea name="description" rows="2"></textarea>
+            </label>
+            <label class="field">Categoría
+              <input name="category" type="text" value="General" list="categoryOptions">
+              <datalist id="categoryOptions">
+                <option value="Tecnología"><option value="Ciencias"><option value="Diseño"><option value="Negocios"><option value="Idiomas">
+              </datalist>
+            </label>
+            <label class="field">Nivel
+              <select name="level">
+                <option>Principiante</option><option>Intermedio</option><option>Avanzado</option>
+              </select>
+            </label>
+            <label class="field">Duración (horas)
+              <input name="duration_h" type="number" min="0" step="1" value="0">
+            </label>
+            <label class="field">Precio
+              <input name="price" type="number" min="0" step="1" value="0">
+            </label>
+            <div class="form-error field-wide" id="createCourseError" role="alert" hidden></div>
+            <div class="form-actions field-wide">
+              <button type="submit" class="tb-btn tb-btn-primary" id="createCourseSubmit"><i class="fas fa-save"></i> Crear borrador</button>
+              <button type="button" class="tb-btn" id="createCourseCancel">Cancelar</button>
+            </div>
+          </form>
+        </div>
+
+        <!-- Course list (GET /api/teacher/courses) -->
         <div class="panel">
           <div class="panel-head">
-            <div class="panel-title"><i class="fas fa-book-open"></i> Mis Cursos Recientes</div>
-            <a class="panel-action" href="courses.html">Ver todos</a>
+            <div class="panel-title"><i class="fas fa-book-open"></i> Mis Cursos</div>
+            <a class="panel-action" href="courses.html">Ver catálogo</a>
           </div>
-          <div class="course-row">
-            <div class="course-thumb indigo"><i class="fas fa-code"></i></div>
-            <div class="course-body">
-              <div class="course-name">Programación Web Avanzada</div>
-              <div class="course-meta">45 estudiantes &bull; Última actividad hace 2h</div>
-            </div>
-            <span class="course-badge badge-great">4.9 ⭐</span>
-          </div>
-          <div class="course-row">
-            <div class="course-thumb sky"><i class="fas fa-mobile-alt"></i></div>
-            <div class="course-body">
-              <div class="course-name">Desarrollo de Apps Móviles</div>
-              <div class="course-meta">32 estudiantes &bull; Última actividad hace 1 día</div>
-            </div>
-            <span class="course-badge badge-good">4.7 ⭐</span>
-          </div>
-          <div class="course-row">
-            <div class="course-thumb emerald"><i class="fas fa-database"></i></div>
-            <div class="course-body">
-              <div class="course-name">Bases de Datos SQL</div>
-              <div class="course-meta">28 estudiantes &bull; Última actividad hace 3 días</div>
-            </div>
-            <span class="course-badge badge-great">4.8 ⭐</span>
-          </div>
-          <div class="course-row">
-            <div class="course-thumb amber"><i class="fas fa-palette"></i></div>
-            <div class="course-body">
-              <div class="course-name">Diseño UX/UI</div>
-              <div class="course-meta">51 estudiantes &bull; Última actividad hace 5 días</div>
-            </div>
-            <span class="course-badge badge-great">4.9 ⭐</span>
+          <div class="panel-notice" id="teacherNotice" role="status" hidden></div>
+          <div id="teacherCourses">
+            <div class="panel-empty" role="status">Cargando tus cursos…</div>
           </div>
         </div>
 
       </div>
 
-      <!-- Right: progress + activity -->
+      <!-- Right: progress + students -->
       <div class="side-stack">
 
-        <!-- Engagement progress -->
+        <!-- Progreso medio por curso -->
         <div class="panel">
           <div class="panel-head">
             <div class="panel-title"><i class="fas fa-tasks"></i> Progreso de Cursos</div>
           </div>
-          <div class="prog-item">
-            <div class="prog-head">
-              <span class="prog-name">Programación Web</span>
-              <span class="prog-pct">82%</span>
-            </div>
-            <div class="prog-track"><div class="prog-fill" style="width:82%"></div></div>
-          </div>
-          <div class="prog-item">
-            <div class="prog-head">
-              <span class="prog-name">Apps Móviles</span>
-              <span class="prog-pct">67%</span>
-            </div>
-            <div class="prog-track"><div class="prog-fill em" style="width:67%"></div></div>
-          </div>
-          <div class="prog-item">
-            <div class="prog-head">
-              <span class="prog-name">Bases de Datos SQL</span>
-              <span class="prog-pct">91%</span>
-            </div>
-            <div class="prog-track"><div class="prog-fill" style="width:91%"></div></div>
-          </div>
-          <div class="prog-item">
-            <div class="prog-head">
-              <span class="prog-name">Diseño UX/UI</span>
-              <span class="prog-pct">54%</span>
-            </div>
-            <div class="prog-track"><div class="prog-fill am" style="width:54%"></div></div>
+          <div id="courseProgress">
+            <div class="panel-empty">—</div>
           </div>
         </div>
 
-        <!-- Activity feed -->
-        <div class="panel">
+        <!-- Estudiantes del curso seleccionado (GET /api/courses/:id/students) -->
+        <div class="panel" id="studentsPanel">
           <div class="panel-head">
-            <div class="panel-title"><i class="fas fa-bell"></i> Actividad Reciente</div>
+            <div class="panel-title"><i class="fas fa-user-graduate"></i> <span id="studentsTitle">Estudiantes</span></div>
           </div>
-          <div class="activity-item">
-            <div class="act-dot dot-emerald"></div>
-            <div class="act-body">
-              <div class="act-text"><strong>María López</strong> completó el módulo 4 de Programación Web.</div>
-              <div class="act-time">Hace 18 min</div>
-            </div>
-          </div>
-          <div class="activity-item">
-            <div class="act-dot dot-indigo"></div>
-            <div class="act-body">
-              <div class="act-text"><strong>Carlos Ruiz</strong> envió un mensaje sobre la tarea pendiente.</div>
-              <div class="act-time">Hace 45 min</div>
-            </div>
-          </div>
-          <div class="activity-item">
-            <div class="act-dot dot-amber"></div>
-            <div class="act-body">
-              <div class="act-text">Nueva inscripción en <strong>Diseño UX/UI</strong> — total 51 alumnos.</div>
-              <div class="act-time">Hace 2h</div>
-            </div>
-          </div>
-          <div class="activity-item">
-            <div class="act-dot dot-sky"></div>
-            <div class="act-body">
-              <div class="act-text"><strong>Ana Torres</strong> dejó una reseña de 5 estrellas en Apps Móviles.</div>
-              <div class="act-time">Hace 3h</div>
-            </div>
-          </div>
-          <div class="activity-item">
-            <div class="act-dot dot-emerald"></div>
-            <div class="act-body">
-              <div class="act-text">Examen de <strong>Bases de Datos SQL</strong> calificado automáticamente.</div>
-              <div class="act-time">Hace 5h</div>
-            </div>
+          <div id="studentList">
+            <div class="panel-empty">Elige un curso y pulsa «Estudiantes».</div>
           </div>
         </div>
 
@@ -697,5 +676,7 @@
       window.location.href = '/html/login.html';
     }
   </script>
+  <script src="../js/docente.js"></script>
+  <script src="../js/click-actions.js" data-actions="handleLogout"></script>
 </body>
 </html>

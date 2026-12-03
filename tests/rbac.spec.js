@@ -131,11 +131,11 @@ test.describe('Course data isolation', () => {
 });
 
 // ─────────────────────────────────────────────────────────────────────────────
-// TEST 9: Progress PATCH persists and is clamped 0–100
+// TEST 9: Progress PATCH persists; out-of-range values are rejected (not clamped)
 // ─────────────────────────────────────────────────────────────────────────────
 test.describe('Progress tracking', () => {
 
-  test('9. PATCH /api/progress/:id updates pct and clamps to 100', async ({ browser }) => {
+  test('9. PATCH /api/progress/:id updates pct and rejects values above 100', async ({ browser }) => {
     const ctx = await authContext(browser, STUDENT);
 
     // Update progress on course 1
@@ -144,16 +144,15 @@ test.describe('Progress tracking', () => {
     const b1 = await r1.json();
     expect(b1.pct).toBe(55);
 
-    // Clamp: value above 100 should be stored as 100
+    // Out of range: rejected with 400, stored value unchanged
     const r2 = await ctx.request.patch('/api/progress/1', { data: { pct: 999 } });
-    expect(r2.status()).toBe(200);
-    expect((await r2.json()).pct).toBe(100);
+    expect(r2.status()).toBe(400);
 
     // Verify persisted in GET /api/courses
     const r3   = await ctx.request.get('/api/courses');
     const body = await r3.json();
     const c1   = body.find(c => c.id === 1);
-    expect(c1?.progress).toBe(100);
+    expect(c1?.progress).toBe(55);
 
     await ctx.close();
   });

@@ -329,7 +329,7 @@
                 </div>
               </div>
 
-              <button class="btn-checkout" onclick="processCheckout()">
+              <button class="btn-checkout" data-click="processCheckout">
                 <i class="fas fa-lock"></i> Confirmar Pago — $2,287 MXN
               </button>
 
@@ -369,5 +369,6 @@
       this.value = this.value.replace(/\D/g,'').replace(/^(\d{2})(\d)/,'$1/$2');
     });
   </script>
+  <script src="../js/click-actions.js" data-actions="processCheckout"></script>
 </body>
 </html>

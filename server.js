@@ -11,6 +11,7 @@ const apiRoutes  = require('./routes/api');
 const chatbotRoutes = require('./routes/chatbot');
 const { router: metricsRouter, trackRequest } = require('./routes/metrics');
 const { closeDb } = require('./db/database');
+const { loadSessionUser } = require('./lib/session-user');
 
 const app = express();
 const PORT = process.env.PORT || 5501;
@@ -72,10 +73,10 @@ const authLimiter = rateLimit({
   message: { error: 'Demasiados intentos. Intenta en 15 minutos.' }
 });
 
-// General API rate limit
+// General API rate limit (relaxed in test env: the whole suite shares one IP)
 const apiLimiter = rateLimit({
   windowMs: 15 * 60 * 1000,
-  max: 200
+  max: process.env.NODE_ENV === 'test' ? 1000 : 200
 });
 
 // Body parser
@@ -104,10 +105,10 @@ app.use('/html',       express.static(path.join(__dirname, 'html')));
 // Backward-compat: also keep public/ in case anything references it
 app.use(express.static(path.join(__dirname, 'public')));
 
-// Auth guard for HTML pages that require a server session
+// Auth guard for HTML pages that require a server session. Re-reads the user
+// from the DB, so a deactivated/deleted user is logged out here too.
 const requireAuth = (req, res, next) => {
-  if (req.session.user) return next();
-  res.redirect('/html/login.html');
+  loadSessionUser(req, res, user => user ? next() : res.redirect('/html/login.html'));
 };
 
 // Request counter for metrics (before rate limiters so every req is counted)
@@ -126,8 +127,7 @@ app.get('/', requireAuth, (req, res) => {
 
 // Redirect /login → canonical login page
 app.get('/login', (req, res) => {
-  if (req.session.user) return res.redirect('/');
-  res.redirect('/html/login.html');
+  loadSessionUser(req, res, user => res.redirect(user ? '/' : '/html/login.html'));
 });
 
 // Alias /index.html → same as /

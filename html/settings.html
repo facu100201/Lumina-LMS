@@ -154,7 +154,7 @@
     <span class="tb-title">Configuración</span>
     <div class="tb-right">
       <a href="profile.html" class="tb-btn"><i class="fas fa-user"></i> Perfil</a>
-      <button class="tb-btn tb-btn-danger" onclick="handleLogout()"><i class="fas fa-sign-out-alt"></i> Salir</button>
+      <button class="tb-btn tb-btn-danger" data-click="handleLogout"><i class="fas fa-sign-out-alt"></i> Salir</button>
     </div>
   </header>
 
@@ -168,11 +168,11 @@
 
       <!-- Settings nav -->
       <div class="settings-nav-panel">
-        <div class="sn-item active" onclick="switchTab('profile')"><i class="fas fa-user"></i> Perfil</div>
-        <div class="sn-item" onclick="switchTab('security')"><i class="fas fa-shield-alt"></i> Seguridad</div>
-        <div class="sn-item" onclick="switchTab('notifications')"><i class="fas fa-bell"></i> Notificaciones</div>
-        <div class="sn-item" onclick="switchTab('appearance')"><i class="fas fa-palette"></i> Apariencia</div>
-        <div class="sn-item" onclick="switchTab('privacy')"><i class="fas fa-eye-slash"></i> Privacidad</div>
+        <div class="sn-item active" data-click="switchTab" data-args='["profile"]'><i class="fas fa-user"></i> Perfil</div>
+        <div class="sn-item" data-click="switchTab" data-args='["security"]'><i class="fas fa-shield-alt"></i> Seguridad</div>
+        <div class="sn-item" data-click="switchTab" data-args='["notifications"]'><i class="fas fa-bell"></i> Notificaciones</div>
+        <div class="sn-item" data-click="switchTab" data-args='["appearance"]'><i class="fas fa-palette"></i> Apariencia</div>
+        <div class="sn-item" data-click="switchTab" data-args='["privacy"]'><i class="fas fa-eye-slash"></i> Privacidad</div>
       </div>
 
       <!-- Panels -->
@@ -375,5 +375,6 @@
       window.location.href = '/html/login.html';
     }
   </script>
+  <script src="../js/click-actions.js" data-actions="handleLogout switchTab"></script>
 </body>
 </html>

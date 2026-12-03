@@ -1,7 +1,7 @@
 const fs   = require('fs');
 const path = require('path');
 
-const DB = path.join(__dirname, '..', 'db', 'lumina.db');
+const { DB_PATH: DB } = require('../db/database'); // honours LUMINA_DB_PATH
 
 [DB, `${DB}-shm`, `${DB}-wal`].forEach(f => {
   if (fs.existsSync(f)) {

@@ -563,10 +563,10 @@
       <a href="admin.html" class="tb-btn">
         <i class="fas fa-th-large"></i> Dashboard
       </a>
-      <button class="tb-btn tb-btn-rose" onclick="openNewUserModal()">
+      <button class="tb-btn tb-btn-rose" data-click="openNewUserModal">
         <i class="fas fa-user-plus"></i> Nuevo Usuario
       </button>
-      <button class="tb-btn tb-btn-danger" onclick="handleLogout()">
+      <button class="tb-btn tb-btn-danger" data-click="handleLogout">
         <i class="fas fa-sign-out-alt"></i> Salir
       </button>
     </div>
@@ -614,18 +614,18 @@
     <div class="toolbar">
       <div class="search-wrap">
         <i class="fas fa-search"></i>
-        <input type="text" class="search-input" id="userSearch" placeholder="Buscar por nombre, email o rol..." oninput="filterUsers()">
+        <input type="text" class="search-input" id="userSearch" placeholder="Buscar por nombre, email o rol..." data-input="filterUsers">
       </div>
-      <button class="filter-btn active" data-role="all" onclick="setRoleFilter(this,'all')">
+      <button class="filter-btn active" data-role="all" data-click="setRoleFilter" data-args='["all"]' data-pass-el>
         <i class="fas fa-users"></i> Todos
       </button>
-      <button class="filter-btn" data-role="admin" onclick="setRoleFilter(this,'admin')">
+      <button class="filter-btn" data-role="admin" data-click="setRoleFilter" data-args='["admin"]' data-pass-el>
         <i class="fas fa-shield-alt"></i> Admins
       </button>
-      <button class="filter-btn" data-role="teacher" onclick="setRoleFilter(this,'teacher')">
+      <button class="filter-btn" data-role="teacher" data-click="setRoleFilter" data-args='["teacher"]' data-pass-el>
         <i class="fas fa-chalkboard-teacher"></i> Docentes
       </button>
-      <button class="filter-btn" data-role="student" onclick="setRoleFilter(this,'student')">
+      <button class="filter-btn" data-role="student" data-click="setRoleFilter" data-args='["student"]' data-pass-el>
         <i class="fas fa-user-graduate"></i> Estudiantes
       </button>
     </div>
@@ -689,8 +689,8 @@
         <input type="password" class="form-input" id="newUserPass" placeholder="Mínimo 8 caracteres">
       </div>
       <div class="modal-actions">
-        <button class="btn-cancel" onclick="closeNewUserModal()">Cancelar</button>
-        <button class="btn-confirm" onclick="createUser()"><i class="fas fa-check"></i> Crear Usuario</button>
+        <button class="btn-cancel" data-click="closeNewUserModal">Cancelar</button>
+        <button class="btn-confirm" data-click="createUser"><i class="fas fa-check"></i> Crear Usuario</button>
       </div>
     </div>
   </div>
@@ -724,8 +724,8 @@
         </select>
       </div>
       <div class="modal-actions">
-        <button class="btn-cancel" onclick="closeEditModal()">Cancelar</button>
-        <button class="btn-confirm" onclick="saveEdit()"><i class="fas fa-save"></i> Guardar cambios</button>
+        <button class="btn-cancel" data-click="closeEditModal">Cancelar</button>
+        <button class="btn-confirm" data-click="saveEdit"><i class="fas fa-save"></i> Guardar cambios</button>
       </div>
     </div>
   </div>
@@ -816,11 +816,11 @@
           <td>${statusPill(u.status)}</td>
           <td>
             <div class="action-btns">
-              <button class="action-btn edit" title="Editar" aria-label="Editar usuario ${u.name}" onclick="openEditModal(${u.id})"><i class="fas fa-pen" aria-hidden="true"></i></button>
-              <button class="action-btn" title="${u.status === 'active' ? 'Desactivar' : 'Activar'}" aria-label="${u.status === 'active' ? 'Desactivar' : 'Activar'} usuario ${u.name}" onclick="toggleStatus(${u.id})">
+              <button class="action-btn edit" title="Editar" aria-label="Editar usuario ${u.name}" data-click="openEditModal" data-args="[${u.id}]"><i class="fas fa-pen" aria-hidden="true"></i></button>
+              <button class="action-btn" title="${u.status === 'active' ? 'Desactivar' : 'Activar'}" aria-label="${u.status === 'active' ? 'Desactivar' : 'Activar'} usuario ${u.name}" data-click="toggleStatus" data-args="[${u.id}]">
                 <i class="fas fa-${u.status === 'active' ? 'ban' : 'check'}" aria-hidden="true"></i>
               </button>
-              <button class="action-btn del" title="Eliminar" aria-label="Eliminar usuario ${u.name}" onclick="deleteUser(${u.id})"><i class="fas fa-trash" aria-hidden="true"></i></button>
+              <button class="action-btn del" title="Eliminar" aria-label="Eliminar usuario ${u.name}" data-click="deleteUser" data-args="[${u.id}]"><i class="fas fa-trash" aria-hidden="true"></i></button>
             </div>
           </td>
         </tr>
@@ -913,5 +913,6 @@
       renderTable();
     });
   </script>
+  <script src="../js/click-actions.js" data-actions="closeEditModal closeNewUserModal createUser deleteUser filterUsers handleLogout openEditModal openNewUserModal saveEdit setRoleFilter toggleStatus"></script>
 </body>
 </html>

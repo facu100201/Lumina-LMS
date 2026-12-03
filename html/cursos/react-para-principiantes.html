@@ -489,7 +489,7 @@
                 <button class="sidebar-toggle" id="sidebarToggle">
                     <i class="fas fa-bars"></i>
                 </button>
-                <button class="back-btn" onclick="window.history.back()">
+                <button class="back-btn" data-click="history.back">
                     <i class="fas fa-arrow-left"></i>
                 </button>
                 <div>
@@ -499,16 +499,16 @@
             </div>
             
             <div class="header-actions">
-                <button class="action-btn" onclick="toggleNotes()">
+                <button class="action-btn" data-click="toggleNotes">
                     <i class="fas fa-sticky-note me-1"></i>Notas
                 </button>
                 <a href="../../courses.html" class="action-btn mis-cursos-btn">
                     <i class="fas fa-graduation-cap me-1"></i>Mis Cursos
                 </a>
-                <button class="action-btn" onclick="toggleBookmark()">
+                <button class="action-btn" data-click="toggleBookmark">
                     <i class="fas fa-bookmark me-1"></i>Marcar
                 </button>
-                <button class="action-btn" onclick="showHelp()">
+                <button class="action-btn" data-click="showHelp">
                     <i class="fas fa-question-circle me-1"></i>Ayuda
                 </button>
             </div>
@@ -558,7 +558,7 @@
                 <button class="nav-btn" id="prevBtn" disabled>
                     <i class="fas fa-chevron-left me-1"></i>Anterior
                 </button>
-                <button class="nav-btn" id="nextBtn" onclick="nextLesson()">
+                <button class="nav-btn" id="nextBtn" data-click="nextLesson">
                     Siguiente<i class="fas fa-chevron-right ms-1"></i>
                 </button>
             </div>
@@ -738,7 +738,7 @@ function App() {
 
 export default App;
                             </textarea>
-                            <button class="run-btn" onclick="runExercise()">Ejecutar Código</button>
+                            <button class="run-btn" data-click="runExercise">Ejecutar Código</button>
                             <div class="preview-container" id="exercisePreview"></div>
                         </div>
                     `
@@ -846,7 +846,7 @@ export default App;
                                 <div class="quiz-option" data-correct="false">Los componentes de clase están obsoletos en React moderno</div>
                                 <div class="quiz-option" data-correct="false">No hay diferencia, son intercambiables</div>
                             </div>
-                            <button class="nav-btn" onclick="checkQuizAnswer()" style="margin-top: 1rem;">Verificar Respuesta</button>
+                            <button class="nav-btn" data-click="checkQuizAnswer" style="margin-top: 1rem;">Verificar Respuesta</button>
                         </div>
                     `
                 }
@@ -916,7 +916,7 @@ export default App;
                     <i class="fas fa-play-circle"></i>
                     <h3>${lesson.title}</h3>
                     <p>Video de ${lesson.duration}</p>
-                    <button class="nav-btn" onclick="playVideo()">Reproducir Video</button>
+                    <button class="nav-btn" data-click="playVideo">Reproducir Video</button>
                 `;
             } else if (lesson.type === 'exercise') {
                 videoPlaceholder.innerHTML = `
@@ -979,7 +979,7 @@ export default App;
                 <h3>Reproduciendo...</h3>
                 <p>Video en progreso</p>
                 <div style="margin-top: 1rem;">
-                    <button class="nav-btn" onclick="pauseVideo()">Pausar</button>
+                    <button class="nav-btn" data-click="pauseVideo">Pausar</button>
                 </div>
             `;
         }
@@ -990,7 +990,7 @@ export default App;
                 <i class="fas fa-pause-circle"></i>
                 <h3>Video Pausado</h3>
                 <p>Haz clic para continuar</p>
-                <button class="nav-btn" onclick="playVideo()">Continuar</button>
+                <button class="nav-btn" data-click="playVideo">Continuar</button>
             `;
         }
 
@@ -1102,5 +1102,6 @@ export default App;
         window.toggleBookmark = toggleBookmark;
         window.showHelp = showHelp;
     </script>
+  <script src="../../js/click-actions.js" data-actions="checkQuizAnswer history.back nextLesson pauseVideo playVideo runExercise showHelp toggleBookmark toggleNotes"></script>
 </body>
 </html>

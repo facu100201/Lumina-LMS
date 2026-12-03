@@ -553,7 +553,7 @@
         <li><hr class="dropdown-divider"></li>
         ${items}
         <li><hr class="dropdown-divider"></li>
-        <li><a class="dropdown-item text-danger" href="#" onclick="handleLogout()"><i class="fas fa-sign-out-alt me-2"></i>Cerrar sesión</a></li>`;
+        <li><a class="dropdown-item text-danger" href="#" data-click="handleLogout"><i class="fas fa-sign-out-alt me-2"></i>Cerrar sesión</a></li>`;
     }
 
     function showLoginButton() {
@@ -575,5 +575,6 @@
         document.getElementById('currentYear').textContent = new Date().getFullYear();
     });
   </script>
+  <script src="../js/click-actions.js" data-actions="handleLogout"></script>
 </body>
 </html>

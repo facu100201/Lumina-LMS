@@ -1,138 +1,134 @@
-// Student Courses JavaScript
+// Student Courses — "Mis Cursos Activos"
+// Lista las inscripciones del usuario (GET /api/courses, enrolled = 1) con su
+// progreso real. Incluye cursos archivados: la inscripción y el progreso se conservan.
 document.addEventListener('DOMContentLoaded', function() {
-    try {
-        loadStudentCourses();
-    } catch (error) {
-        console.error('Error al cargar cursos del estudiante:', error);
-    }
+    loadStudentCourses();
 });
 
-function loadStudentCourses() {
+let enrolledCourses = [];
+
+function escapeHtml(value) {
+    return String(value ?? '').replace(/[&<>"']/g, ch => (
+        { '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[ch]
+    ));
+}
+
+const CATEGORY_ICONS = {
+    'Tecnología': 'code',
+    'Ciencias':   'calculator',
+    'Diseño':     'palette',
+    'Negocios':   'chart-line',
+    'Idiomas':    'language'
+};
+
+// Color de cabecera + etiqueta según estado del curso y progreso.
+function courseState(course) {
+    if (course.status === 'archived') return { color: 'secondary', label: 'Archivado' };
+    if (course.progress === 100)      return { color: 'success',   label: 'Completado' };
+    if (course.progress > 0)          return { color: 'info',      label: 'En Progreso' };
+    return { color: 'warning', label: 'Sin empezar' };
+}
+
+function showStatus(container, html, role = 'status') {
+    container.innerHTML = `<div class="col-12"><div class="card"><div class="card-body text-center py-5" role="${role}">${html}</div></div></div>`;
+}
+
+async function loadStudentCourses() {
+    const container = document.getElementById('coursesContainer');
+    if (!container) return;
+    showStatus(container, 'Cargando tus cursos…');
+
+    let rows;
     try {
-        const coursesContainer = document.getElementById('coursesContainer');
-        if (!coursesContainer) return;
+        const res = await fetch('/api/courses', { credentials: 'include', headers: { Accept: 'application/json' } });
+        if (res.status === 401) {
+            window.location.href = '/html/login.html';
+            return;
+        }
+        const body = await res.json().catch(() => null);
+        if (!res.ok) throw new Error((body && body.error) || `Error ${res.status}`);
+        rows = body;
+    } catch (error) {
+        showStatus(container, `No se pudieron cargar tus cursos: ${escapeHtml(error.message)}`, 'alert');
+        return;
+    }
 
-        const courses = [
-            {
-                id: 'matematicas',
-                name: 'Matemáticas Avanzadas',
-                professor: 'Dr. Ana García',
-                progress: 75,
-                color: 'info',
-                icon: 'calculator'
-            },
-            {
-                id: 'programacion',
-                name: 'Programación Web',
-                professor: 'Ing. Carlos López',
-                progress: 60,
-                color: 'success',
-                icon: 'code'
-            },
-            {
-                id: 'quimica',
-                name: 'Química Orgánica',
-                professor: 'Dra. María Rodríguez',
-                progress: 45,
-                color: 'warning',
-                icon: 'flask'
-            }
-        ];
+    enrolledCourses = rows.filter(c => c.enrolled === 1);
 
-        coursesContainer.innerHTML = courses.map(course => `
+    if (enrolledCourses.length === 0) {
+        showStatus(container, `
+            <p class="mb-3">Aún no estás inscrito en ningún curso.</p>
+            <a href="courses.html" class="btn btn-primary btn-sm"><i class="fas fa-search me-1"></i>Ver catálogo</a>`);
+        return;
+    }
+
+    container.innerHTML = enrolledCourses.map(course => {
+        const { color, label } = courseState(course);
+        const icon = CATEGORY_ICONS[course.category] || 'book';
+        return `
             <div class="col-lg-4">
-                <div class="card h-100">
-                    <div class="card-header bg-${course.color} text-white">
+                <div class="card h-100 student-course" data-course-id="${course.id}">
+                    <div class="card-header bg-${color} text-white">
                         <h5 class="mb-0">
-                            <i class="fas fa-${course.icon} me-2"></i>${course.name}
+                            <i class="fas fa-${icon} me-2"></i><span class="student-course-title">${escapeHtml(course.title)}</span>
                         </h5>
                     </div>
                     <div class="card-body">
                         <div class="mb-3">
                             <small class="text-muted">Profesor:</small>
-                            <p class="mb-1"><strong>${course.professor}</strong></p>
+                            <p class="mb-1"><strong>${escapeHtml(course.teacher_name || 'Sin profesor asignado')}</strong></p>
                         </div>
-                        <div class="progress mb-3">
-                            <div class="progress-bar bg-${course.color}" style="width: ${course.progress}%"></div>
+                        <div class="progress mb-3" role="progressbar" aria-valuemin="0" aria-valuemax="100" aria-valuenow="${course.progress}">
+                            <div class="progress-bar bg-${color}" style="width: ${course.progress}%"></div>
                         </div>
                         <div class="d-flex justify-content-between align-items-center mb-3">
-                            <span class="text-muted">Progreso: <strong>${course.progress}%</strong></span>
-                            <span class="badge bg-${course.color}">En Progreso</span>
+                            <span class="text-muted">Progreso: <strong class="student-course-progress">${course.progress}%</strong></span>
+                            <span class="badge bg-${color} student-course-state">${label}</span>
                         </div>
                     </div>
                     <div class="card-footer">
                         <div class="d-flex gap-2">
-                            <button class="btn btn-primary btn-sm" onclick="showCourseDetails('${course.id}')">
+                            <button class="btn btn-primary btn-sm" data-details="${course.id}">
                                 <i class="fas fa-eye me-1"></i>Ver Detalles
                             </button>
-                            <button class="btn btn-outline-secondary btn-sm">
-                                <i class="fas fa-download me-1"></i>Materiales
-                            </button>
+                            <a class="btn btn-outline-secondary btn-sm" href="courses.html">
+                                <i class="fas fa-th-large me-1"></i>Catálogo
+                            </a>
                         </div>
                     </div>
                 </div>
             </div>
-        `).join('');
-    } catch (error) {
-        console.error('Error al cargar cursos:', error);
-    }
+        `;
+    }).join('');
+
+    container.querySelectorAll('[data-details]').forEach(btn => {
+        btn.addEventListener('click', () => showCourseDetails(Number(btn.dataset.details)));
+    });
+}
+
+// Panel de detalles con datos reales del curso. Tareas y materiales aún no
+// existen en la API, así que se indica en lugar de mostrar datos inventados.
+function showCourseDetails(courseId) {
+    const course = enrolledCourses.find(c => c.id === courseId);
+    const container = document.getElementById('courseDetailsContainer');
+    if (!course || !container) return;
+
+    document.getElementById('courseTitle').textContent = course.title;
+    document.getElementById('courseMeta').textContent =
+        `${course.description || 'Sin descripción.'} · ${course.level} · ${course.duration_h} horas · ` +
+        `Progreso ${course.progress}%${course.status === 'archived' ? ' · Curso archivado (solo lectura)' : ''}`;
+    document.getElementById('assignmentsList').innerHTML = `
+        <div class="list-group-item text-muted">Este curso todavía no tiene tareas publicadas.</div>`;
+    document.getElementById('materialsList').innerHTML = `
+        <div class="list-group-item text-muted">Este curso todavía no tiene materiales publicados.</div>`;
+    container.style.display = 'block';
+    container.scrollIntoView({ behavior: 'smooth', block: 'start' });
 }
 
 function hideCourseDetails() {
-    try {
-        const container = document.getElementById('courseDetailsContainer');
-        container.style.display = 'none';
-    } catch (error) {
-        console.error('Error al ocultar detalles del curso:', error);
-    }
+    const container = document.getElementById('courseDetailsContainer');
+    if (container) container.style.display = 'none';
 }
 
-// Función para obtener datos de un curso específico
-function getCourseData(courseId) {
-    const courseData = {
-        matematicas: {
-            name: 'Matemáticas Avanzadas',
-            icon: 'calculator',
-            assignments: [
-                { title: 'Ejercicios de Álgebra', dueDate: '15/12/2024', status: 'pending' },
-                { title: 'Problemas de Geometría', dueDate: '20/12/2024', status: 'completed' },
-                { title: 'Examen Parcial', dueDate: '25/12/2024', status: 'pending' }
-            ],
-            materials: [
-                { title: 'Libro de Texto', type: 'PDF', icon: 'book', description: 'Matemáticas Avanzadas Vol. 1' },
-                { title: 'Ejercicios Resueltos', type: 'PDF', icon: 'file-alt', description: 'Soluciones a problemas del capítulo 3' },
-                { title: 'Video Tutorial', type: 'MP4', icon: 'video', description: 'Explicación de conceptos complejos' }
-            ]
-        },
-        programacion: {
-            name: 'Programación Web',
-            icon: 'code',
-            assignments: [
-                { title: 'Proyecto Final', dueDate: '30/12/2024', status: 'pending' },
-                { title: 'Ejercicios de JavaScript', dueDate: '18/12/2024', status: 'completed' },
-                { title: 'Práctica de CSS', dueDate: '22/12/2024', status: 'pending' }
-            ],
-            materials: [
-                { title: 'Manual de HTML5', type: 'PDF', icon: 'file-code', description: 'Guía completa de HTML5' },
-                { title: 'Ejemplos de CSS', type: 'ZIP', icon: 'archive', description: 'Archivos de ejemplo para prácticas' },
-                { title: 'Video de JavaScript', type: 'MP4', icon: 'video', description: 'Fundamentos de JavaScript ES6' }
-            ]
-        },
-        quimica: {
-            name: 'Química Orgánica',
-            icon: 'flask',
-            assignments: [
-                { title: 'Reporte de Laboratorio', dueDate: '28/12/2024', status: 'pending' },
-                { title: 'Análisis de Compuestos', dueDate: '16/12/2024', status: 'completed' },
-                { title: 'Examen Teórico', dueDate: '23/12/2024', status: 'pending' }
-            ],
-            materials: [
-                { title: 'Manual de Laboratorio', type: 'PDF', icon: 'flask', description: 'Procedimientos de laboratorio' },
-                { title: 'Tabla Periódica', type: 'PDF', icon: 'table', description: 'Tabla periódica interactiva' },
-                { title: 'Simulador de Reacciones', type: 'EXE', icon: 'desktop', description: 'Software de simulación química' }
-            ]
-        }
-    };
-    
-    return courseData[courseId] || courseData.matematicas;
-}
+window.showCourseDetails = showCourseDetails;
+window.hideCourseDetails = hideCourseDetails;

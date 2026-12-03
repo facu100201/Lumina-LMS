@@ -2,7 +2,11 @@ const Database = require('better-sqlite3');
 const path = require('path');
 const bcrypt = require('bcryptjs');
 
-const DB_PATH = path.join(__dirname, 'lumina.db');
+// Override with LUMINA_DB_PATH (e.g. the Playwright suite uses a throwaway DB).
+const DEFAULT_DB_PATH = path.join(__dirname, 'lumina.db');
+const DB_PATH = process.env.LUMINA_DB_PATH
+  ? path.resolve(process.env.LUMINA_DB_PATH)
+  : DEFAULT_DB_PATH;
 
 let _db = null;
 
@@ -157,4 +161,4 @@ function closeDb() {
   }
 }
 
-module.exports = { getDb, closeDb };
+module.exports = { getDb, closeDb, DB_PATH, DEFAULT_DB_PATH };

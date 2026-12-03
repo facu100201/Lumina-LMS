@@ -628,7 +628,7 @@
         <button class="topbar-btn topbar-btn-ghost">
           <i class="fas fa-bell"></i>
         </button>
-        <button class="topbar-btn topbar-btn-danger" onclick="handleLogout()">
+        <button class="topbar-btn topbar-btn-danger" data-click="handleLogout">
           <i class="fas fa-sign-out-alt"></i> Cerrar sesión
         </button>
       </div>
@@ -683,7 +683,7 @@
                 <div class="action-tile-icon green"><i class="fas fa-sliders-h"></i></div>
                 <div class="action-tile-title">Configuración</div>
                 <div class="action-tile-desc">Configura parámetros del sistema y ajustes generales.</div>
-                <button class="action-tile-link" onclick="window.location.href='settings.html'">Configurar <i class="fas fa-arrow-right"></i></button>
+                <button class="action-tile-link" data-click="goToSettings">Configurar <i class="fas fa-arrow-right"></i></button>
               </div>
               <div class="action-tile">
                 <div class="action-tile-icon yellow"><i class="fas fa-database"></i></div>
@@ -835,6 +835,8 @@
 
   <script>
     // ── Logout ──────────────────────────────────────────────────────────
+    function goToSettings() { window.location.href = 'settings.html'; }
+
     async function handleLogout() {
       if (window._sseSource) window._sseSource.close();
       localStorage.removeItem('user');
@@ -953,5 +955,6 @@
       connectSSE();
     });
   </script>
+  <script src="../js/click-actions.js" data-actions="goToSettings handleLogout"></script>
 </body>
 </html>

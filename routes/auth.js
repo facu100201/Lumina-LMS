@@ -3,14 +3,11 @@ const bcrypt  = require('bcryptjs');
 const jwt     = require('jsonwebtoken');
 const router  = express.Router();
 const { getDb } = require('../db/database');
+const { publicUser, loadSessionUser, SESSION_COOKIE } = require('../lib/session-user');
 
 const JWT_SECRET = process.env.JWT_SECRET || 'lumina-jwt-local-dev-secret-2024-z3m8n';
 
 const EMAIL_RE = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
-
-function buildPublicUser(user) {
-  return { id: user.id, email: user.email, name: user.name, role: user.role };
-}
 
 // POST /auth/login
 router.post('/login', async (req, res) => {
@@ -40,8 +37,8 @@ router.post('/login', async (req, res) => {
       return res.status(401).json({ error: 'Credenciales inválidas' });
     }
 
-    const publicUser = buildPublicUser(user);
-    req.session.user = publicUser;
+    const sessionUser = publicUser(user);
+    req.session.user = sessionUser;
 
     const token = jwt.sign(
       { userId: user.id, email: user.email, role: user.role },
@@ -52,7 +49,7 @@ router.post('/login', async (req, res) => {
     db.prepare('INSERT INTO activity_log (user_id, action, detail) VALUES (?, ?, ?)')
       .run(user.id, 'login', `Login desde ${req.ip}`);
 
-    res.json({ success: true, user: publicUser, token });
+    res.json({ success: true, user: sessionUser, token });
 
   } catch (err) {
     console.error('Login error:', err);
@@ -64,18 +61,17 @@ router.post('/login', async (req, res) => {
 router.post('/logout', (req, res) => {
   req.session.destroy(err => {
     if (err) return res.status(500).json({ error: 'Error al cerrar sesión' });
-    res.clearCookie('connect.sid');
+    res.clearCookie(SESSION_COOKIE);
     res.json({ success: true });
   });
 });
 
-// GET /auth/check
+// GET /auth/check — re-reads the user from the DB (deactivated/deleted → logged out)
 router.get('/check', (req, res) => {
-  if (req.session.user) {
-    res.json({ authenticated: true, user: req.session.user });
-  } else {
-    res.json({ authenticated: false });
-  }
+  loadSessionUser(req, res, user => {
+    if (user) res.json({ authenticated: true, user });
+    else      res.json({ authenticated: false });
+  });
 });
 
 module.exports = router;

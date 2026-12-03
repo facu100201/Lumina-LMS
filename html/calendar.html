@@ -155,7 +155,7 @@
     <div class="tb-right">
       <a href="cursos-venta.html" class="tb-btn"><i class="fas fa-store"></i> Tienda</a>
       <a href="profile.html" class="tb-btn"><i class="fas fa-user"></i> Perfil</a>
-      <button class="tb-btn tb-btn-danger" onclick="handleLogout()"><i class="fas fa-sign-out-alt"></i> Salir</button>
+      <button class="tb-btn tb-btn-danger" data-click="handleLogout"><i class="fas fa-sign-out-alt"></i> Salir</button>
     </div>
   </header>
 
@@ -172,9 +172,9 @@
         <div class="panel-head">
           <div class="panel-title"><i class="fas fa-calendar-alt"></i> Mayo 2026</div>
           <div class="cal-nav">
-            <button class="cal-nav-btn" onclick="prevMonth()"><i class="fas fa-chevron-left"></i></button>
+            <button class="cal-nav-btn" data-click="prevMonth"><i class="fas fa-chevron-left"></i></button>
             <span class="cal-month" id="calMonthLabel">Mayo 2026</span>
-            <button class="cal-nav-btn" onclick="nextMonth()"><i class="fas fa-chevron-right"></i></button>
+            <button class="cal-nav-btn" data-click="nextMonth"><i class="fas fa-chevron-right"></i></button>
           </div>
         </div>
 
@@ -302,7 +302,7 @@
         const key = `${y}-${m+1}-${d}`;
         const isToday = today.getFullYear()===y && today.getMonth()===m && today.getDate()===d;
         const hasEv = EVENT_DAYS[key];
-        html += `<div class="cal-day${isToday?' today':''}${hasEv?' has-event':''}" onclick="this.closest('.cal-days').querySelectorAll('.selected').forEach(e=>e.classList.remove('selected'));this.classList.add('selected')">${d}</div>`;
+        html += `<div class="cal-day${isToday?' today':''}${hasEv?' has-event':''}" data-click="selectDay" data-pass-el>${d}</div>`;
       }
       const remaining = 42 - firstDay - daysInMonth;
       for (let i = 1; i <= remaining; i++) {
@@ -312,6 +312,12 @@
     }
 
     function prevMonth() { cur.setMonth(cur.getMonth()-1); renderCal(); }
+    // Selección de día (antes: código inline bloqueado por la CSP)
+    function selectDay(el) {
+      el.closest('.cal-days').querySelectorAll('.selected').forEach(e => e.classList.remove('selected'));
+      el.classList.add('selected');
+    }
+
     function nextMonth() { cur.setMonth(cur.getMonth()+1); renderCal(); }
 
     renderCal();
@@ -324,5 +330,6 @@
       window.location.href = '/html/login.html';
     }
   </script>
+  <script src="../js/click-actions.js" data-actions="handleLogout nextMonth prevMonth selectDay"></script>
 </body>
 </html>

@@ -120,6 +120,14 @@
     #coursesContainer .progress-fill{border-radius:4px!important;}
     #coursesContainer .course-footer,#coursesContainer .card-footer{background:rgba(255,255,255,.02)!important;border-top:1px solid var(--border)!important;}
     #coursesContainer .btn-primary{background:var(--accent)!important;border-color:var(--accent)!important;border-radius:8px!important;font-size:12.5px!important;}
+    /* Inscripción (API): botón abandonar, errores y estados de carga */
+    #coursesContainer .course-footer .btn-outline-danger{background:transparent;color:var(--rose);border:1px solid var(--rose);border-radius:8px;font-size:12.5px;}
+    #coursesContainer .course-footer .btn-outline-danger:hover{background:var(--rose);color:#fff;}
+    #coursesContainer .course-footer .btn:disabled{opacity:.5;cursor:wait;transform:none;}
+    #coursesContainer .course-action-error{margin-top:8px;padding:6px 8px;border-radius:6px;background:rgba(244,63,94,.1);color:var(--rose);font-size:12px;}
+    #coursesContainer .catalog-status{grid-column:1/-1;padding:40px 16px;text-align:center;color:var(--text-2);}
+    #coursesContainer .catalog-status-error{color:var(--rose);}
+    .catalog-alert{margin:0 0 16px;padding:10px 14px;border-radius:8px;background:rgba(244,63,94,.1);border:1px solid rgba(244,63,94,.3);color:var(--rose);font-size:13px;}
     #coursesContainer .course-meta span,#coursesContainer .meta-item{color:var(--text-3)!important;font-size:11.5px!important;}
     #coursesContainer .badge-completed,#coursesContainer .completed-badge{background:rgba(16,185,129,.15)!important;color:var(--emerald)!important;}
     #coursesContainer .badge-progress{background:rgba(99,102,241,.15)!important;color:var(--accent-2)!important;}
@@ -133,6 +141,9 @@
 
     /* ── Course details modal dark ── */
     .course-details-modal{background:rgba(0,0,0,.7);backdrop-filter:blur(4px);}
+    /* Faltaba: sin esta regla el modal de detalles nunca se mostraba */
+    .course-details-modal.active{display:block;}
+    .course-details-modal .modal-content{transform:translate(-50%,-50%)!important;width:min(860px,92vw);}
     .course-details-modal .modal-content{background:var(--card)!important;border:1px solid var(--border)!important;border-radius:16px!important;color:var(--text)!important;}
     .course-details-modal .modal-header{background:var(--surface)!important;border-bottom:1px solid var(--border)!important;}
     .course-details-modal h2,.course-details-modal h4,.course-details-modal h5{color:var(--text)!important;}
@@ -276,7 +287,7 @@
     <!-- Hidden: misCursosContainer kept for JS compat -->
     <span id="misCursosContainer" style="display:none;"></span>
 
-    <button class="tb-btn tb-btn-danger" onclick="handleLogout()">
+    <button class="tb-btn tb-btn-danger" data-click="handleLogout">
       <i class="fas fa-sign-out-alt"></i> Salir
     </button>
   </div>
@@ -292,15 +303,15 @@
   <!-- KPI strip -->
   <div class="kpi-strip">
     <div class="kpi-cell">
-      <div class="kpi-val" id="totalCourses">8</div>
+      <div class="kpi-val" id="totalCourses">—</div>
       <div class="kpi-label">Cursos Inscritos</div>
     </div>
     <div class="kpi-cell">
-      <div class="kpi-val" id="totalHoursKpi">136h</div>
+      <div class="kpi-val" id="totalHoursKpi">—</div>
       <div class="kpi-label">Horas de Contenido</div>
     </div>
     <div class="kpi-cell">
-      <div class="kpi-val" id="overallProgressKpi">55%</div>
+      <div class="kpi-val" id="overallProgressKpi">—</div>
       <div class="kpi-label">Progreso General</div>
     </div>
   </div>
@@ -318,13 +329,16 @@
       <button class="filter-btn" data-filter="favorites"><i class="fas fa-heart me-1"></i>Favoritos</button>
     </div>
     <div class="view-wrap">
-      <button class="view-btn active" data-view="grid" onclick="setView('grid')"><i class="fas fa-th"></i></button>
-      <button class="view-btn" data-view="list" onclick="setView('list')"><i class="fas fa-list"></i></button>
+      <button class="view-btn active" data-view="grid"><i class="fas fa-th"></i></button>
+      <button class="view-btn" data-view="list"><i class="fas fa-list"></i></button>
     </div>
-    <button class="analytics-btn" onclick="showCourseAnalytics()">
+    <button class="analytics-btn" data-click="showCourseAnalytics">
       <i class="fas fa-chart-line me-1"></i>Analytics
     </button>
   </div>
+
+  <!-- Errores de inscripción cuyo curso ya no aparece en el catálogo -->
+  <div class="catalog-alert" id="catalogAlert" role="alert" hidden></div>
 
   <!-- Courses grid (populated by courses.js) -->
   <div class="courses-grid" id="coursesContainer"></div>
@@ -334,7 +348,7 @@
     <div class="empty-icon"><i class="fas fa-book-open"></i></div>
     <h3>No hay cursos encontrados</h3>
     <p>No se encontraron cursos que coincidan con tu búsqueda.</p>
-    <button class="btn" onclick="clearFilters()"><i class="fas fa-times me-1"></i>Limpiar filtros</button>
+    <button class="btn" data-click="clearFilters"><i class="fas fa-times me-1"></i>Limpiar filtros</button>
   </div>
 </main>
 
@@ -348,7 +362,7 @@
         <div class="course-thumbnail">
           <img id="modalCourseImage" src="" alt="Course Thumbnail">
           <div class="course-overlay">
-            <button class="continue-btn" onclick="startCourse()">Continuar</button>
+            <button class="continue-btn" data-click="startCourse">Continuar</button>
           </div>
         </div>
         <div class="course-info">
@@ -361,7 +375,7 @@
           </div>
         </div>
       </div>
-      <button class="close-modal" onclick="closeCourseModal()"><i class="fas fa-times"></i></button>
+      <button class="close-modal" data-click="closeCourseModal"><i class="fas fa-times"></i></button>
     </div>
     <div class="modal-body">
       <div class="course-tabs">
@@ -376,19 +390,18 @@
             <div class="progress-section">
               <h4>Tu Progreso</h4>
               <div class="progress-details">
-                <div class="progress-item"><span class="progress-label">Lecciones Completadas</span><span class="progress-value" id="completedLessons">12/24</span></div>
-                <div class="progress-item"><span class="progress-label">Tiempo Dedicado</span><span class="progress-value" id="timeSpent">4h 30m</span></div>
-                <div class="progress-item"><span class="progress-label">Última Actividad</span><span class="progress-value" id="lastActivity">Hace 2 días</span></div>
+                <div class="progress-item"><span class="progress-label">Progreso</span><span class="progress-value" id="completedLessons">—</span></div>
+                <div class="progress-item"><span class="progress-label">Duración</span><span class="progress-value" id="timeSpent">—</span></div>
+                <div class="progress-item"><span class="progress-label">Inscripción</span><span class="progress-value" id="lastActivity">—</span></div>
               </div>
             </div>
             <div class="next-lesson">
               <h4>Próxima Lección</h4>
               <div class="lesson-card">
                 <div class="lesson-info">
-                  <h5 id="nextLessonTitle">Introducción a JavaScript</h5>
-                  <p id="nextLessonDescription">Aprende los fundamentos básicos de JavaScript</p>
+                  <h5 id="nextLessonTitle">Sin lecciones publicadas</h5>
+                  <p id="nextLessonDescription">El profesor aún no ha publicado lecciones para este curso.</p>
                 </div>
-                <button class="btn btn-primary" onclick="continueCourse()"><i class="fas fa-play me-1"></i>Continuar</button>
               </div>
             </div>
           </div>
@@ -410,7 +423,7 @@
           <div class="notes-section">
             <div class="notes-header">
               <h4>Mis Notas</h4>
-              <button class="btn btn-primary btn-sm" onclick="addNote()"><i class="fas fa-plus me-1"></i>Agregar Nota</button>
+              <button class="btn btn-primary btn-sm" data-click="addNote"><i class="fas fa-plus me-1"></i>Agregar Nota</button>
             </div>
             <div class="notes-list" id="notesList"></div>
           </div>
@@ -430,7 +443,7 @@
         <h3><i class="fas fa-chart-line me-2"></i>Analytics del Curso</h3>
         <p class="header-subtitle">Resumen completo de tu progreso académico</p>
       </div>
-      <button class="close-modal" onclick="closeAnalyticsModal()"><i class="fas fa-times"></i></button>
+      <button class="close-modal" data-click="closeAnalyticsModal"><i class="fas fa-times"></i></button>
     </div>
     <div class="modal-body">
       <div class="analytics-content-wrapper">
@@ -630,7 +643,7 @@
       <li><hr class="dropdown-divider"></li>
       ${items}
       <li><hr class="dropdown-divider"></li>
-      <li><a class="dropdown-item text-danger" href="#" onclick="handleLogout()"><i class="fas fa-sign-out-alt me-2"></i>Cerrar sesión</a></li>`;
+      <li><a class="dropdown-item text-danger" href="#" data-click="handleLogout"><i class="fas fa-sign-out-alt me-2"></i>Cerrar sesión</a></li>`;
     if (window.cart && typeof window.cart.init === 'function') window.cart.init();
   }
 
@@ -652,5 +665,6 @@
     document.getElementById('currentYear') && (document.getElementById('currentYear').textContent = new Date().getFullYear());
   });
 </script>
+  <script src="../js/click-actions.js" data-actions="handleLogout showCourseAnalytics clearFilters startCourse closeCourseModal addNote closeAnalyticsModal"></script>
 </body>
 </html>
